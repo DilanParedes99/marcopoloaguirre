@@ -1,34 +1,44 @@
 {
   "items": [
     {
-      "fecha": "PENDIENTE",
-      "titulo": "PENDIENTE: título de la acción",
-      "descripcion": "PENDIENTE: descripción breve de la acción",
-      "rol": "PENDIENTE",
+      "fecha": "2026-02-17",
+      "fechaTipo": "publicacion",
+      "titulo": "Reforma constitucional «No más deuda»",
+      "descripcion": "El Congreso de Michoacán aprobó la reforma. Aguirre la defendió como una medida para ordenar las finanzas estatales pensando en futuras generaciones.",
+      "rol": "voto",
       "fuente": {
-        "nombre": "PENDIENTE",
-        "url": "PENDIENTE"
-      }
+        "nombre": "Esfera Noticias",
+        "url": "https://esferanoticias.mx/2026/02/17/reforma-de-no-mas-deuda-en-michoacan-decision-trascendental-para-futuras-generaciones-marco-polo-aguirre/"
+      },
+      "verificado": false,
+      "notaVerificacion": "Según su declaración sobre la aprobación; confirmar en el registro de votación. (El JSON original lo marcaba como verificado.)"
     },
     {
-      "fecha": "PENDIENTE",
-      "titulo": "PENDIENTE: título de la acción",
-      "descripcion": "PENDIENTE: descripción breve de la acción",
-      "rol": "PENDIENTE",
+      "fecha": "2025-07-14",
+      "fechaTipo": "publicacion",
+      "titulo": "Reforma sobre pueblos indígenas y afromexicanos",
+      "descripcion": "Iniciativa para modificar los artículos 50, 54 Bis y 61 de la Ley Orgánica Municipal. La presentó la diputada Eréndira Isauro Hernández. No consta su aprobación.",
+      "rol": "otro",
+      "rolDetalle": "Respaldó la propuesta",
       "fuente": {
-        "nombre": "PENDIENTE",
-        "url": "PENDIENTE"
-      }
+        "nombre": "Sobre Contexto",
+        "url": "https://sobrecontexto.com/?p=16028"
+      },
+      "verificado": true,
+      "notaVerificacion": "La fuente no lo identifica como coautor."
     },
     {
-      "fecha": "PENDIENTE",
-      "titulo": "PENDIENTE: título de la acción",
-      "descripcion": "PENDIENTE: descripción breve de la acción",
-      "rol": "PENDIENTE",
+      "fecha": "2020-12-03",
+      "fechaTipo": "documento",
+      "titulo": "Iniciativa sobre fiscalización",
+      "descripcion": "Propuesta para reformar las fracciones VI y VII del artículo 113 de la Ley Orgánica del Congreso y delimitar funciones de fiscalización.",
+      "rol": "autor",
       "fuente": {
-        "nombre": "PENDIENTE",
-        "url": "PENDIENTE"
-      }
+        "nombre": "Congreso de Michoacán (PDF de la iniciativa)",
+        "url": "http://congresomich.gob.mx/file/Iniciativa-Fiscalizaci%C3%B3n-Marco-Polo.pdf"
+      },
+      "verificado": false,
+      "notaVerificacion": "Presentó la propuesta; confirmar coautores y estado en el documento oficial."
     }
   ]
 }

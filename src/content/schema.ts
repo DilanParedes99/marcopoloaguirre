@@ -26,6 +26,29 @@ const httpsUrl = z.url({
 
 const urlOPendiente = z.union([pendiente, httpsUrl]);
 
+/**
+ * Enlace a una fuente externa. Acepta http porque varios sitios oficiales
+ * (congresos, Gobernación) no sirven https; es un enlace saliente, no un
+ * recurso que cargue la página.
+ */
+const fuenteUrl = z.url({
+  protocol: /^https?$/,
+  hostname: z.regexes.domain,
+  error: "Debe ser una URL http:// o https:// válida",
+});
+
+/**
+ * Estado de verificación de un dato. En producción todo debe estar
+ * verificado (rules.ts). `fuentes` documenta de dónde salió el dato; no se
+ * muestra en la página salvo en Acciones, que tiene su propia fuente visible.
+ */
+const verificacion = {
+  verificado: z.boolean(),
+  fuentes: z.array(fuenteUrl).optional(),
+  /** Nota interna para quien verifica. No se publica. */
+  notaVerificacion: textoCorto(300).optional(),
+};
+
 const fecha = z.union([pendiente, z.iso.date({ error: "Fecha en formato AAAA-MM-DD" })]);
 
 const anioActual = new Date().getUTCFullYear();
@@ -83,12 +106,14 @@ export const perfilSchema = z.strictObject({
   apellidos: textoCorto(60),
   cargo: textoCorto(120),
   foto: fotoSchema,
+  ...verificacion,
 });
 
 const contarPalabras = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 export const biografiaSchema = z.strictObject({
   texto: texto.refine((t) => contarPalabras(t) <= 120, "La biografía debe tener 120 palabras o menos"),
+  ...verificacion,
 });
 
 export const cargoSchema = z
@@ -97,6 +122,9 @@ export const cargoSchema = z
     fin: z.union([anio, z.literal("actual")]),
     cargo: textoCorto(160),
     partido: textoCorto(80),
+    /** Contexto público que se muestra bajo el partido (p. ej. un cambio de bancada). */
+    nota: textoCorto(200).optional(),
+    ...verificacion,
   })
   .refine(
     (c) => typeof c.inicio !== "number" || typeof c.fin !== "number" || c.fin >= c.inicio,
@@ -109,9 +137,13 @@ export const trayectoriaSchema = z.strictObject({
 
 export const ROLES = ["autor", "coautor", "voto", "otro"] as const;
 
+export const TIPOS_FECHA = ["accion", "publicacion", "documento"] as const;
+
 export const accionSchema = z
   .strictObject({
     fecha,
+    /** Qué fecha es: la del hecho, la de la nota que lo publica o la del documento. */
+    fechaTipo: z.enum(TIPOS_FECHA).optional(),
     titulo: textoCorto(140),
     descripcion: textoCorto(600),
     rol: z.union([pendiente, z.enum(ROLES)]),
@@ -119,8 +151,9 @@ export const accionSchema = z
     rolDetalle: textoCorto(80).optional(),
     fuente: z.strictObject({
       nombre: textoCorto(120),
-      url: urlOPendiente,
+      url: z.union([pendiente, fuenteUrl]),
     }),
+    ...verificacion,
   })
   .refine((a) => a.rol !== "otro" || a.rolDetalle !== undefined, {
     message: 'Con rol "otro" hay que describir la participación en rolDetalle',
@@ -135,9 +168,11 @@ export const galeriaSchema = z.strictObject({
   fotos: z.array(fotoSchema).min(1, "Captura al menos una foto"),
 });
 
+const red = (dominio: string) => z.strictObject({ url: redSocial(dominio), ...verificacion });
+
 export const redesSchema = z.strictObject({
-  facebook: redSocial("facebook.com"),
-  instagram: redSocial("instagram.com"),
+  facebook: red("facebook.com"),
+  instagram: red("instagram.com"),
 });
 
 export const legalSchema = z.strictObject({

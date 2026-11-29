@@ -1,22 +1,62 @@
 {
   "items": [
     {
-      "inicio": "PENDIENTE",
-      "fin": "PENDIENTE",
-      "cargo": "PENDIENTE",
-      "partido": "PENDIENTE"
+      "inicio": 2024,
+      "fin": "actual",
+      "cargo": "Diputado local, Distrito 10 (Morelia Noroeste)",
+      "partido": "Postulado por la coalición Morena-PT-PVEM",
+      "nota": "En el Congreso figura en la Representación Parlamentaria.",
+      "verificado": false,
+      "fuentes": [
+        "https://encuentrodemichoacan.com/marco-polo-aguirre-registra-42-en-cercania-ciudadana-en-morelia/",
+        "https://app.sabervotar.mx/candidato/marco-polo-aguirre-chavez/diputados-locales-mayoria/michoacan",
+        "https://bajio.quadratin.com.mx/gana-4t-los-4-distritos-locales-de-morelia-en-2-desbanco-a-pan-y-pri/"
+      ]
     },
     {
-      "inicio": "PENDIENTE",
-      "fin": "PENDIENTE",
-      "cargo": "PENDIENTE",
-      "partido": "PENDIENTE"
+      "inicio": 2021,
+      "fin": 2024,
+      "cargo": "Diputado local, Distrito X (Morelia Noroeste), LXXV Legislatura",
+      "partido": "Postulado por la coalición PRI-PAN-PRD",
+      "nota": "Renunció al PRI en noviembre de 2022 y pasó a la Representación Parlamentaria.",
+      "verificado": false,
+      "fuentes": [
+        "http://congresomich.gob.mx/dip-marco-polo-aguirre-chavez/",
+        "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez",
+        "https://cambiodemichoacan.com.mx/2024/02/21/morelia-la-disputa-distrital/"
+      ]
     },
     {
-      "inicio": "PENDIENTE",
-      "fin": "PENDIENTE",
-      "cargo": "PENDIENTE",
-      "partido": "PENDIENTE"
+      "inicio": 2018,
+      "fin": 2021,
+      "cargo": "Diputado local plurinominal, LXXIV Legislatura",
+      "partido": "PRI",
+      "verificado": true,
+      "fuentes": [
+        "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez"
+      ]
+    },
+    {
+      "inicio": 2015,
+      "fin": 2018,
+      "cargo": "Diputado federal, Distrito 8 de Michoacán, LXIII Legislatura",
+      "partido": "PRI",
+      "nota": "Solicitó licencia en febrero de 2018.",
+      "verificado": true,
+      "fuentes": [
+        "http://sil.gobernacion.gob.mx/Librerias/pp_PerfilLegislador.php?Referencia=9218722",
+        "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez"
+      ]
+    },
+    {
+      "inicio": 2012,
+      "fin": 2015,
+      "cargo": "Diputado local, LXXII Legislatura de Michoacán",
+      "partido": "PRI",
+      "verificado": true,
+      "fuentes": [
+        "https://sitllxiii.diputados.gob.mx/curricula.php?dipt=173"
+      ]
     }
   ]
 }

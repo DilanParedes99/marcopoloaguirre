@@ -16,9 +16,9 @@ export function contenidoCompleto(): Contenido {
   });
   return {
     sitio: { url: "https://ejemplo.mx", titulo: "Nombre de prueba", descripcion: "Descripción de prueba." },
-    perfil: { nombre: "Nombre", apellidos: "Apellidos", cargo: "Cargo de prueba", foto: foto("portada.jpg", "Retrato de prueba") },
-    biografia: { texto: "Texto biográfico de prueba." },
-    trayectoria: { items: [{ inicio: 2018, fin: 2021, cargo: "Cargo A", partido: "Partido A" }] },
+    perfil: { nombre: "Nombre", apellidos: "Apellidos", cargo: "Cargo de prueba", foto: foto("portada.jpg", "Retrato de prueba"), verificado: true },
+    biografia: { texto: "Texto biográfico de prueba.", verificado: true },
+    trayectoria: { items: [{ inicio: 2018, fin: 2021, cargo: "Cargo A", partido: "Partido A", verificado: true }] },
     acciones: {
       items: [
         {
@@ -27,11 +27,15 @@ export function contenidoCompleto(): Contenido {
           descripcion: "Descripción de prueba.",
           rol: "autor",
           fuente: { nombre: "Fuente de prueba", url: "https://ejemplo.mx/fuente" },
+          verificado: true,
         },
       ],
     },
     galeria: { fotos: [foto("g1.jpg", "Foto de prueba en un evento")] },
-    redes: { facebook: "https://www.facebook.com/prueba", instagram: "https://www.instagram.com/prueba" },
+    redes: {
+      facebook: { url: "https://www.facebook.com/prueba", verificado: true },
+      instagram: { url: "https://www.instagram.com/prueba", verificado: true },
+    },
     legal: {
       responsable: "Responsable de prueba",
       fuentePago: "Pago de prueba",

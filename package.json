@@ -7,8 +7,8 @@
     "node": ">=22.18 <23"
   },
   "scripts": {
-    "dev": "cross-env CONTENT_SOURCE=demo node scripts/sync-fotos.mjs && cross-env CONTENT_SOURCE=demo next dev",
-    "dev:real": "node scripts/sync-fotos.mjs && next dev",
+    "dev": "node scripts/sync-fotos.mjs && next dev",
+    "dev:demo": "cross-env CONTENT_SOURCE=demo node scripts/sync-fotos.mjs && cross-env CONTENT_SOURCE=demo next dev",
     "build": "node scripts/check-content.ts && node scripts/sync-fotos.mjs && next build",
     "build:preview": "cross-env CONTENT_MODE=preview npm run build",
     "build:demo": "cross-env CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",

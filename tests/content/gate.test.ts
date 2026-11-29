@@ -54,9 +54,11 @@ describe("contenido del repositorio", () => {
 
   it("bloquea producción mientras haya pendientes", () => {
     const rutas = problemasDe(() => cargarContenido({ dir, env: PROD, hoy: HOY }));
-    expect(rutas).toContain("perfil.cargo");
+    expect(rutas).toContain("perfil.foto.archivo");
+    expect(rutas).toContain("acciones.items[2].verificado");
     expect(rutas).toContain("legal.fuentePago");
     expect(rutas).toContain("legal.aprobacion.contenidoHash");
+    expect(rutas).toContain("redes.instagram.verificado");
   });
 });
 
@@ -105,6 +107,17 @@ describe("gate de producción", () => {
     );
   });
 
+  it("bloquea datos marcados como no verificados", () => {
+    const { aprobado } = listo();
+    aprobado.trayectoria.items[0]!.verificado = false;
+    aprobado.redes.instagram.verificado = false;
+    const dir = escribir(aprobar(aprobado, escribir(aprobado)));
+    expect(problemasDe(() => cargarContenido({ dir, env: PROD, hoy: HOY }))).toEqual([
+      "trayectoria.items[0].verificado",
+      "redes.instagram.verificado",
+    ]);
+  });
+
   it("falla si la aprobación tiene fecha futura", () => {
     const { aprobado } = listo();
     aprobado.legal.aprobacion.fecha = "2026-12-31";
@@ -116,11 +129,11 @@ describe("gate de producción", () => {
 
   it("informa todos los problemas a la vez", () => {
     const c = contenidoCompleto();
-    c.redes.facebook = "PENDIENTE";
+    c.redes.facebook.url = "PENDIENTE";
     c.legal.responsable = "PENDIENTE";
     const rutas = problemasDe(() => cargarContenido({ dir: escribir(c), env: PROD, hoy: HOY }));
     expect(rutas).toEqual(
-      expect.arrayContaining(["redes.facebook", "legal.responsable", "legal.aprobacion.contenidoHash"]),
+      expect.arrayContaining(["redes.facebook.url", "legal.responsable", "legal.aprobacion.contenidoHash"]),
     );
   });
 });

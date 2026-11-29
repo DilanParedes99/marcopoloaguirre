@@ -11,6 +11,7 @@ import { contenido } from "../content/load.ts";
 
 export default function Page() {
   const { contenido: c, modo, fuente, pendientes } = contenido();
+  const revision = modo === "preview";
 
   return (
     <>
@@ -30,18 +31,18 @@ export default function Page() {
         </Seccion>
 
         <Seccion id="trayectoria" titulo="Trayectoria" superficie="guinda" divisoria>
-          <Trayectoria items={c.trayectoria.items} />
+          <Trayectoria items={c.trayectoria.items} revision={revision} />
         </Seccion>
 
         <Seccion id="acciones" titulo="Acciones" superficie="guinda" divisoria>
-          <Acciones items={c.acciones.items} />
+          <Acciones items={c.acciones.items} revision={revision} />
         </Seccion>
 
         <Seccion id="galeria" titulo="Galería" superficie="guinda" divisoria>
           <Galeria fotos={c.galeria.fotos} />
         </Seccion>
 
-        <Redes redes={c.redes} />
+        <Redes redes={c.redes} revision={revision} />
       </main>
       <Pie perfil={c.perfil} legal={c.legal} />
     </>

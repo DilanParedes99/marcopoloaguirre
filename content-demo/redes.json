@@ -1,4 +1,10 @@
 {
-  "facebook": "https://www.facebook.com/",
-  "instagram": "https://www.instagram.com/"
+  "facebook": {
+    "url": "https://www.facebook.com/",
+    "verificado": true
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/",
+    "verificado": true
+  }
 }

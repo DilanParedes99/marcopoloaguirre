@@ -1,6 +1,7 @@
 import type { Accion, Contenido } from "../content/schema.ts";
 import { PENDIENTE } from "../content/schema.ts";
 import { fechaLarga } from "./fechas.ts";
+import { PorVerificar } from "./PorVerificar.tsx";
 
 const ROL: Record<Exclude<Accion["rol"], typeof PENDIENTE>, string> = {
   autor: "Autor",
@@ -23,7 +24,7 @@ function Flecha() {
   );
 }
 
-export function Acciones({ items }: { items: Contenido["acciones"]["items"] }) {
+export function Acciones({ items, revision }: { items: Contenido["acciones"]["items"]; revision: boolean }) {
   return (
     <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
       {items.map((a, i) => (
@@ -31,6 +32,7 @@ export function Acciones({ items }: { items: Contenido["acciones"]["items"] }) {
           <article className="flex h-full flex-col border-t border-white pt-4 lg:pt-5">
             <p className="text-sm font-bold">
               {a.fecha === PENDIENTE ? a.fecha : <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>}
+              <PorVerificar visible={revision && !a.verificado} />
             </p>
             <h3 className="mt-3 text-lg leading-snug font-bold lg:text-2xl lg:leading-tight">{a.titulo}</h3>
             <p className="mt-3 text-[15px] leading-relaxed lg:text-base">{a.descripcion}</p>

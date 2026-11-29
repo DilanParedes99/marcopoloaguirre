@@ -20,8 +20,8 @@ npm ci
 
 | Comando | Qué hace |
 |---|---|
-| `npm run dev` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
-| `npm run dev:real` | Servidor local con el contenido real (`content/`, con sus `PENDIENTE`) |
+| `npm run dev` | Servidor local con el contenido real (`content/`) en vista previa |
+| `npm run dev:demo` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
 | `npm run build` | Build estricto: falla si queda algún `PENDIENTE` o falta la aprobación |
 | `npm run build:preview` | Build de vista previa: acepta pendientes, `noindex` |
 | `npm run build:demo` | Build de vista previa con datos de prueba |
@@ -57,7 +57,7 @@ intenta, el build falla. Para revisar el diseño en Vercel, define
 |---|---|
 | Vercel, producción (`VERCEL_ENV=production`) | Estricto, siempre |
 | Vercel, preview | Vista previa |
-| `npm run dev` / `dev:real` | Vista previa |
+| `npm run dev` / `dev:demo` | Vista previa |
 | `CONTENT_MODE=preview` o `production` | El indicado (salvo producción en Vercel) |
 | Cualquier otro caso | Estricto |
 

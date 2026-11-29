@@ -1,15 +1,19 @@
 {
   "nombre": "Marco Polo",
   "apellidos": "Aguirre Chávez",
-  "cargo": "PENDIENTE: confirmar «Diputado local · Distrito 10, Morelia»",
+  "cargo": "Diputado local · Distrito 10, Morelia",
   "foto": {
     "archivo": "PENDIENTE",
-    "alt": "PENDIENTE: describir la foto de portada",
+    "alt": "PENDIENTE: describir el retrato",
     "credito": "PENDIENTE",
     "autorizacion": {
       "otorgadaPor": "PENDIENTE",
       "fecha": "PENDIENTE",
       "referencia": "PENDIENTE"
     }
-  }
+  },
+  "verificado": true,
+  "fuentes": [
+    "https://www.quadratin.com.mx/politicas/va-marco-polo-aguirre-por-la-coordinacion-de-morena-en-morelia/"
+  ]
 }

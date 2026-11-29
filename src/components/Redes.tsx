@@ -1,14 +1,15 @@
 import type { Contenido } from "../content/schema.ts";
 import { PENDIENTE } from "../content/schema.ts";
 import { Contenedor } from "./Contenedor.tsx";
+import { PorVerificar } from "./PorVerificar.tsx";
 
 const boton =
   "flex min-h-12 flex-1 items-center justify-center rounded-lg border-2 border-azul px-4 text-sm font-semibold transition-colors duration-150 md:w-44 md:flex-none md:text-[15px]";
 
-export function Redes({ redes }: { redes: Contenido["redes"] }) {
+export function Redes({ redes, revision }: { redes: Contenido["redes"]; revision: boolean }) {
   const lista = [
-    { nombre: "Facebook", url: redes.facebook },
-    { nombre: "Instagram", url: redes.instagram },
+    { nombre: "Facebook", ...redes.facebook },
+    { nombre: "Instagram", ...redes.instagram },
   ];
   return (
     <section id="redes" aria-labelledby="t-redes" className="sup-blanco">
@@ -18,7 +19,7 @@ export function Redes({ redes }: { redes: Contenido["redes"] }) {
         </h2>
         <ul className="flex gap-3 md:gap-4">
           {lista.map((r) => (
-            <li key={r.nombre} className="flex flex-1 md:flex-none">
+            <li key={r.nombre} className="flex flex-1 flex-col items-center gap-1 md:flex-none">
               {r.url === PENDIENTE ? (
                 <span className={`${boton} opacity-60`}>{r.nombre} (pendiente)</span>
               ) : (
@@ -27,6 +28,7 @@ export function Redes({ redes }: { redes: Contenido["redes"] }) {
                   <span className="sr-only"> (sitio externo)</span>
                 </a>
               )}
+              <PorVerificar visible={revision && !r.verificado} />
             </li>
           ))}
         </ul>

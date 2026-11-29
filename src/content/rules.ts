@@ -22,13 +22,25 @@ export function buscarPendientes(valor: unknown, ruta = ""): Problema[] {
   return [];
 }
 
+/** Ruta de cada objeto marcado con `verificado: false`. */
+export function buscarSinVerificar(valor: unknown, ruta = ""): Problema[] {
+  if (Array.isArray(valor)) return valor.flatMap((v, i) => buscarSinVerificar(v, `${ruta}[${i}]`));
+  if (valor === null || typeof valor !== "object") return [];
+  const obj = valor as Record<string, unknown>;
+  const propios: Problema[] =
+    obj.verificado === false ? [{ ruta: ruta === "" ? "verificado" : `${ruta}.verificado`, mensaje: "Dato sin verificar" }] : [];
+  return propios.concat(
+    Object.entries(obj).flatMap(([k, v]) => buscarSinVerificar(v, ruta === "" ? k : `${ruta}.${k}`)),
+  );
+}
+
 /**
  * Reglas que solo aplican a producción. Devuelve la lista completa de
  * problemas (no se detiene en el primero) para que el equipo los corrija
  * de una vez.
  */
 export function reglasProduccion(c: Contenido, dirFotos: string, hoy: Date): Problema[] {
-  const problemas = buscarPendientes(c);
+  const problemas = [...buscarPendientes(c), ...buscarSinVerificar(c)];
 
   fotosDe(c).forEach((foto, i) => {
     if (foto.archivo === PENDIENTE) return;
