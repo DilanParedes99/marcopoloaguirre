@@ -17,11 +17,15 @@ function participacion(a: Accion): string {
 }
 
 export default function Page() {
-  const { contenido: c, modo, pendientes } = contenido();
+  const { contenido: c, modo, fuente, pendientes } = contenido();
 
   return (
     <>
-      {modo === "preview" && (
+      {fuente === "demo" ? (
+        <p role="note">
+          Datos de prueba inventados para revisar el diseño. No es información real.
+        </p>
+      ) : modo === "preview" && (
         <p role="note">
           Vista previa: {pendientes.length} dato(s) pendiente(s). No publicar.
         </p>

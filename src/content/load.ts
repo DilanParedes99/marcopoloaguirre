@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { resolverModo, type Modo } from "./mode.ts";
+import { resolverFuente, resolverModo, type Fuente, type Modo } from "./mode.ts";
 import { reglasProduccion, type Problema } from "./rules.ts";
 import { ARCHIVOS, contenidoSchema, type Contenido } from "./schema.ts";
 
@@ -17,6 +17,8 @@ export class ErrorDeContenido extends Error {
 export type Resultado = {
   contenido: Contenido;
   modo: Modo;
+  /** "demo": datos inventados de content-demo/. Nunca en producción. */
+  fuente: Fuente;
   /** Problemas de producción. En preview se informan, no bloquean. */
   pendientes: readonly Problema[];
 };
@@ -38,8 +40,18 @@ function leerJson(dir: string, archivo: string): unknown {
 }
 
 export function cargarContenido(opciones: Opciones = {}): Resultado {
-  const dir = opciones.dir ?? path.join(process.cwd(), "content");
-  const modo = resolverModo(opciones.env ?? process.env);
+  const env = opciones.env ?? process.env;
+  const modo = resolverModo(env);
+  const fuente = resolverFuente(env);
+  if (fuente === "demo" && modo === "production") {
+    throw new ErrorDeContenido("Los datos de prueba no se pueden construir en modo producción.", [
+      {
+        ruta: "CONTENT_SOURCE",
+        mensaje: "content-demo/ es contenido inventado. Usa CONTENT_MODE=preview o quita CONTENT_SOURCE=demo.",
+      },
+    ]);
+  }
+  const dir = opciones.dir ?? path.join(process.cwd(), fuente === "demo" ? "content-demo" : "content");
 
   const crudo = Object.fromEntries(
     Object.entries(ARCHIVOS).map(([clave, archivo]) => [clave, leerJson(dir, archivo)]),
@@ -63,7 +75,7 @@ export function cargarContenido(opciones: Opciones = {}): Resultado {
     );
   }
 
-  return { contenido: r.data, modo, pendientes };
+  return { contenido: r.data, modo, fuente, pendientes };
 }
 
 let cache: Resultado | undefined;

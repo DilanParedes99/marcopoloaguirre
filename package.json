@@ -8,8 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:demo": "CONTENT_SOURCE=demo next dev",
     "build": "node scripts/check-content.ts && next build",
     "build:preview": "CONTENT_MODE=preview npm run build",
+    "build:demo": "CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",
     "content:check": "node scripts/check-content.ts",
     "content:hash": "node scripts/content-hash.ts",
     "typecheck": "next typegen && tsc --noEmit",

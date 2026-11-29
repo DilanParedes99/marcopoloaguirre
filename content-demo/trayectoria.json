@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "inicio": 2015,
+      "fin": 2018,
+      "cargo": "Coordinador de programas comunitarios (ejemplo)",
+      "partido": "Partido Ejemplo"
+    },
+    {
+      "inicio": 2018,
+      "fin": 2021,
+      "cargo": "Regidor del Ayuntamiento (ejemplo)",
+      "partido": "Partido Ejemplo"
+    },
+    {
+      "inicio": 2021,
+      "fin": 2024,
+      "cargo": "Secretario técnico de comisión (ejemplo)",
+      "partido": "Partido Ejemplo"
+    },
+    {
+      "inicio": 2024,
+      "fin": "actual",
+      "cargo": "Diputado local, Distrito 10 (ejemplo)",
+      "partido": "Partido Ejemplo"
+    }
+  ]
+}

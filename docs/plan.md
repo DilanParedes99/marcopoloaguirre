@@ -12,6 +12,7 @@ prevalece el documento.
 | 3 | Redes en móvil: título arriba, botones lado a lado (como la maqueta) |
 | 4 | Hooks de Impeccable activos (en `.claude/settings.json`, versionado) |
 | 5 | Aprobación legal y fuente de pago: el responsable del proyecto (nombre por capturar en `content/legal.json`) |
+| 7 | Diseño con **datos de prueba** (`content-demo/`) hasta que Marco Polo Aguirre apruebe el diseño; la captura real y los `PENDIENTE` quedan para las últimas fases |
 | 6 | Hosting: **Vercel**, importado y operado manualmente por el responsable (sustituye a Cloudflare) |
 
 ## Stack y versiones

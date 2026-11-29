@@ -23,3 +23,17 @@ export function resolverModo(env: Env): Modo {
   if (env.NODE_ENV === "development") return "preview";
   return "production";
 }
+
+export type Fuente = "real" | "demo";
+
+/**
+ * Qué contenido se carga: `content/` (real) o `content-demo/` (inventado, solo
+ * para trabajar el diseño). La fuente demo nunca puede construirse en modo
+ * producción; eso lo impide cargarContenido().
+ */
+export function resolverFuente(env: Env): Fuente {
+  const f = env.CONTENT_SOURCE;
+  if (f === undefined || f === "" || f === "real") return "real";
+  if (f === "demo") return "demo";
+  throw new Error(`CONTENT_SOURCE="${f}" no es válido; usa "real" o "demo".`);
+}

@@ -18,9 +18,11 @@ npm ci
 
 | Comando | Qué hace |
 |---|---|
-| `npm run dev` | Servidor local (modo vista previa) |
+| `npm run dev` | Servidor local (modo vista previa) con el contenido real |
+| `npm run dev:demo` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
 | `npm run build` | Build estricto: falla si queda algún `PENDIENTE` o falta la aprobación |
 | `npm run build:preview` | Build de vista previa: acepta pendientes, `noindex` |
+| `npm run build:demo` | Build de vista previa con datos de prueba |
 | `npm run content:check` | Valida `content/` sin construir |
 | `npm run content:hash` | Huella del contenido para registrar la aprobación legal |
 | `npm test` | Pruebas de validación de contenido |
@@ -37,6 +39,15 @@ componentes no contienen datos. El equipo captura la información con
   en `src/content/rules.ts`.
 - Cualquier cambio de texto o foto invalida la aprobación legal hasta registrarla
   de nuevo (ver la sección 8 de la plantilla).
+
+## Datos de prueba
+
+`content-demo/` contiene datos **inventados** (fuentes en `example.com` y fotos
+grises generadas) para trabajar el diseño sin esperar la información real. Se
+activan con `CONTENT_SOURCE=demo`. La página muestra un aviso de datos de prueba,
+lleva `noindex` y **nunca** puede construirse en modo producción; si alguien lo
+intenta, el build falla. Para revisar el diseño en Vercel, define
+`CONTENT_SOURCE=demo` solo en el entorno *Preview*.
 
 ## Modo de validación
 

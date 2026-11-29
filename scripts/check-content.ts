@@ -3,8 +3,10 @@
 import { cargarContenido, ErrorDeContenido } from "../src/content/load.ts";
 
 try {
-  const { modo, pendientes } = cargarContenido();
-  if (modo === "preview" && pendientes.length > 0) {
+  const { modo, fuente, pendientes } = cargarContenido();
+  if (fuente === "demo") {
+    console.warn("Contenido de PRUEBA (content-demo/): datos inventados, solo vista previa.");
+  } else if (modo === "preview" && pendientes.length > 0) {
     console.warn(`Contenido válido para VISTA PREVIA, con ${pendientes.length} pendiente(s):`);
     for (const p of pendientes) console.warn(`  - ${p.ruta}: ${p.mensaje}`);
   } else {
