@@ -7,7 +7,9 @@ import { Portada } from "../components/Portada.tsx";
 import { Redes } from "../components/Redes.tsx";
 import { Seccion } from "../components/Seccion.tsx";
 import { Trayectoria } from "../components/Trayectoria.tsx";
+import { DatosEstructurados } from "../components/DatosEstructurados.tsx";
 import { contenido } from "../content/load.ts";
+import { urlBase } from "../content/sitio.ts";
 
 export default function Page() {
   const { contenido: c, modo, fuente, pendientes } = contenido();
@@ -45,6 +47,7 @@ export default function Page() {
         <Redes redes={c.redes} revision={revision} />
       </main>
       <Pie perfil={c.perfil} legal={c.legal} />
+      <DatosEstructurados c={c} url={urlBase().toString()} />
     </>
   );
 }

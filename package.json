@@ -7,9 +7,9 @@
     "node": ">=22.18 <23"
   },
   "scripts": {
-    "dev": "node scripts/sync-fotos.mjs && next dev",
-    "dev:demo": "cross-env CONTENT_SOURCE=demo node scripts/sync-fotos.mjs && cross-env CONTENT_SOURCE=demo next dev",
-    "build": "node scripts/check-content.ts && node scripts/sync-fotos.mjs && next build",
+    "dev": "node scripts/optimize-images.mjs && next dev",
+    "dev:demo": "cross-env CONTENT_SOURCE=demo node scripts/optimize-images.mjs && cross-env CONTENT_SOURCE=demo next dev",
+    "build": "node scripts/check-content.ts && node scripts/optimize-images.mjs && next build && node scripts/csp.mjs",
     "build:preview": "cross-env CONTENT_MODE=preview npm run build",
     "build:demo": "cross-env CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",
     "content:check": "node scripts/check-content.ts",
@@ -30,6 +30,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "cross-env": "10.1.0",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.3.8",

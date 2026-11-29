@@ -51,6 +51,26 @@ lleva `noindex` y **nunca** puede construirse en modo producción; si alguien lo
 intenta, el build falla. Para revisar el diseño en Vercel, define
 `CONTENT_SOURCE=demo` solo en el entorno *Preview*.
 
+## Fotos
+
+Las originales van en `content/fotos/` (JPG o PNG, idealmente 2000 px o más de lado
+mayor). `scripts/optimize-images.mjs` corre antes de `dev` y `build` y genera en
+`public/fotos/` las variantes AVIF y WebP recortadas a su caja (4:5 la portada, 1:1
+la galería), sin agrandar el original y **sin metadatos EXIF** (las fotos de celular
+pueden traer la ubicación GPS). Los nombres llevan un hash: si cambias una foto,
+cambia la URL.
+
+## Seguridad y SEO
+
+- `scripts/csp.mjs` corre después de `next build` y escribe en cada página una
+  Content-Security-Policy con el hash de cada script en línea de Next (sin
+  `'unsafe-inline'`). `npm run dev` no la aplica; pruébala con un build.
+- `vercel.json` añade las cabeceras que no caben en `<meta>`: `frame-ancestors`,
+  HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y COOP/CORP.
+- Metadatos, Open Graph (imagen 1200×630 generada con la marca), ícono, `robots.txt`,
+  `sitemap.xml` y datos estructurados `Person`. En vista previa: `noindex`,
+  `robots.txt` bloquea todo, sin URL canónica ni sitemap.
+
 ## Modo de validación
 
 | Entorno | Modo |

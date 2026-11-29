@@ -149,6 +149,6 @@ otro caso es estricto.
 
 1. ~~Proyecto base, esquemas, contenido con `PENDIENTE`, gate de producción y tests unitarios.~~ Hecho (29-nov-2026), más CI y plantilla de captura.
 2. Secciones y estilos (móvil → tableta → escritorio).
-3. Imágenes, SEO/OG y cabeceras con CSP en `vercel.json`.
+3. ~~Imágenes, SEO/OG y cabeceras con CSP.~~ Hecho (29-nov-2026). La CSP con hashes va en `<meta>` por página (los hashes cambian en cada build); `frame-ancestors` y el resto, en `vercel.json`.
 4. Tests e2e, capturas y Lighthouse.
 5. README y guía de publicación y reversión.

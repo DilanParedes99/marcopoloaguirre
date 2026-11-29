@@ -26,7 +26,12 @@ export function Portada({ perfil }: { perfil: Contenido["perfil"] }) {
           <p className="mt-2 text-sm md:text-base lg:mt-3 lg:text-lg">{perfil.cargo}</p>
         </div>
         <figure className="w-full md:max-w-[480px] lg:max-w-[440px] lg:justify-self-end">
-          <Foto foto={perfil.foto} proporcion="4 / 5" prioridad />
+          <Foto
+            foto={perfil.foto}
+            proporcion="4/5"
+            sizes="(min-width: 1024px) 440px, (min-width: 768px) 480px, calc(100vw - 48px)"
+            prioridad
+          />
           <figcaption className="mt-2 text-xs">Foto: {perfil.foto.credito}</figcaption>
         </figure>
       </Contenedor>

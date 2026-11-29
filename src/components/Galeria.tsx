@@ -7,7 +7,11 @@ export function Galeria({ fotos }: { fotos: Contenido["galeria"]["fotos"] }) {
       {fotos.map((f, i) => (
         <li key={i}>
           <figure>
-            <Foto foto={f} proporcion="1 / 1" />
+            <Foto
+              foto={f}
+              proporcion="1/1"
+              sizes="(min-width: 1280px) 262px, (min-width: 1024px) calc((100vw - 152px) / 4), (min-width: 768px) calc((100vw - 104px) / 3), calc((100vw - 60px) / 2)"
+            />
             <figcaption className="mt-2 text-xs leading-snug">Foto: {f.credito}</figcaption>
           </figure>
         </li>
