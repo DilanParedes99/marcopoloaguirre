@@ -8,21 +8,24 @@ prevalece el documento.
 | # | Decisión |
 |---|---|
 | 1 | Next.js con App Router y `output: "export"` |
-| 2 | Modo *preview* con pendientes, protegido con Cloudflare Access |
+| 2 | Modo *preview* con pendientes, protegido con la protección de despliegues de Vercel |
 | 3 | Redes en móvil: título arriba, botones lado a lado (como la maqueta) |
 | 4 | Hooks de Impeccable activos (en `.claude/settings.json`, versionado) |
-| 5 | Aprobación legal: la da el responsable del proyecto. **Fuente de pago: sin definir** |
+| 5 | Aprobación legal y fuente de pago: el responsable del proyecto (nombre por capturar en `content/legal.json`) |
+| 6 | Hosting: **Vercel**, importado y operado manualmente por el responsable (sustituye a Cloudflare) |
 
 ## Stack y versiones
 
 Se fijan versiones exactas con al menos 14 días de publicadas:
-Next 16.4.x, React 19, Tailwind 4, Zod 4, Vitest, Playwright (ya instalado en el
-entorno), `@axe-core/playwright`, `sharp` y `wrangler`. Node 22.
+Next 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, Zod 4.6.7,
+Vitest 5.1.0; después Playwright (ya instalado en el entorno),
+`@axe-core/playwright` y `sharp`. Node 22.18 o superior (los scripts usan
+la ejecución nativa de TypeScript).
 
 | Necesidad | Solución con Next export | Costo aceptado |
 |---|---|---|
-| Mínimo JS | Todo en Server Components, cero `"use client"` | Next sigue enviando su runtime (~90 KB gz) y scripts en línea con los datos de React (*payload RSC*) |
-| CSP estricta | Script *postbuild* que calcula sha256 de cada `<script>` en línea de `out/*.html` y escribe `_headers` | El script debe correr en cada build |
+| Mínimo JS | Todo en Server Components, cero `"use client"` | **Medido en el entregable 1: 175 KB gzip** de runtime de Next/React sin un solo componente de cliente. Se evaluará quitarlo en el build (la página no necesita JS) |
+| CSP estricta | Script *postbuild* que calcula sha256 de cada `<script>` en línea de `out/*.html` y escribe las cabeceras en `vercel.json` | El script debe correr en cada build |
 | Imágenes | `images.unoptimized: true` + script *prebuild* con `sharp` que genera AVIF/WebP en 3 anchos y un manifiesto tipado; componente `<picture>` propio | Pipeline propio que mantener |
 | Fuente | `next/font/local` con los woff2 de `@fontsource/montserrat` (400/600/700/900, latin) | Ninguno; build reproducible sin red |
 
@@ -36,7 +39,7 @@ src/content/        esquemas Zod + carga + reglas del modo producción
 src/components/     una sección por componente, sin datos en el código
 src/app/            layout, page, metadatos SEO/OG
 scripts/            optimize-images, csp-headers, check-content
-public/_headers     generado
+vercel.json         cabeceras de seguridad (generadas)
 tests/              unitarias (Zod) y e2e (Playwright)
 docs/plantilla-captura.md   formulario para el equipo
 ```
@@ -53,16 +56,20 @@ docs/plantilla-captura.md   formulario para el equipo
   `credito`, `autorizacion: { otorgadaPor, fecha, referencia }`.
 - `legal`: `responsable`, `fuentePago`, `avisoLegal`,
   `aprobacion: { aprobadoPor, fecha, referencia }`.
-- `ultimaActualizacion`: no se captura; se toma de la fecha del commit del
-  contenido al hacer el build.
+- "Última actualización" = `legal.aprobacion.fecha` (fecha en que se aprobó la
+  versión publicada).
 
 **Modo producción** (`CONTENT_MODE=production`): el build falla si queda algún
 `PENDIENTE`, si falta una fuente o autorización, o si `legal.aprobacion` está
-incompleta o es posterior a la última modificación del contenido. Se exige
-reaprobar cuando el contenido cambia.
+incompleta, con fecha futura, o si `aprobacion.contenidoHash` no coincide con la
+huella actual del contenido y las fotos. Cualquier cambio obliga a reaprobar.
+
+Selección de modo: `VERCEL_ENV=production` siempre es estricto (aunque se configure
+`CONTENT_MODE=preview`); las previews de Vercel y `next dev` son preview; cualquier
+otro caso es estricto.
 
 **Modo preview**: permite pendientes, los muestra resaltados, añade
-`noindex` (meta + `X-Robots-Tag`) y se publica solo detrás de Access.
+`noindex` (meta + `X-Robots-Tag`) y se publica solo con la protección de despliegues de Vercel.
 
 ## Diseño
 
@@ -103,20 +110,27 @@ reaprobar cuando el contenido cambia.
 - Lighthouse móvil ≥90 en las 4 categorías.
 - Detector de Impeccable (hook) y revisión final con `impeccable-finish-reviewer`.
 
-## Publicación (nada se despliega sin autorización)
+## Publicación en Vercel (la opera el responsable)
 
-- Dos Workers con Static Assets: `mpa-preview` (detrás de Cloudflare Access) y
-  `mpa-prod`.
-- `_headers`: CSP con hashes, HSTS, `X-Content-Type-Options`,
+- Import del repositorio en Vercel: preset Next.js, comando `npm run build`,
+  Node 22.x. No hace falta ninguna variable de entorno: `VERCEL_ENV` decide el modo.
+- Cada rama distinta de la de producción genera una preview. Activar la
+  **protección de despliegues** (Vercel Authentication) para las previews.
+- La rama de producción construye en modo estricto. Mientras haya pendientes,
+  ese build **falla y no publica nada**: el gate es el candado.
+- Mantener apagados Web Analytics y Speed Insights (el brief prohíbe analítica).
+- Cabeceras en `vercel.json`: CSP con hashes, HSTS, `X-Content-Type-Options`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`
   restrictiva, `frame-ancestors 'none'`.
-- README con cómo revertir (`wrangler rollback`) y cómo despublicar (quitar la
-  ruta o el dominio, o `wrangler delete`).
+- Revertir: *Instant Rollback* al despliegue anterior. Despublicar: quitar el
+  dominio del proyecto o eliminar los despliegues de producción.
+- Verificar que el plan de Vercel elegido permite este uso (el plan Hobby es para
+  uso personal no comercial).
 
 ## Supuestos sin validar
 
-- Hay una cuenta de Cloudflare con Access disponible y alguien con permisos para
-  configurarlo. Yo no tengo acceso a Cloudflare desde aquí.
+- El responsable importa y configura el proyecto en Vercel. Yo no tengo acceso
+  a Vercel desde aquí.
 - Dominio: sin definir. No debe compartir dominio ni subdominio con la quiniela.
 - El equipo entregará fotos con autorización por escrito.
 
@@ -124,15 +138,16 @@ reaprobar cuando el contenido cambia.
 
 | Riesgo | Mitigación |
 |---|---|
-| Fuente de pago sin definir: bloquea producción | Queda `PENDIENTE`; el build de producción falla hasta resolverlo |
+| Datos legales sin capturar: bloquean producción | Quedan `PENDIENTE`; el build de producción falla hasta capturarlos |
 | Contexto electoral (diputado en funciones, art. 134) | Revisión jurídica antes de producción; registro de aprobación con fecha |
+| 175 KB de JS pueden bajar Lighthouse móvil de 90 | Medir en el entregable 4; quitar el runtime en el build si hace falta |
 | CSP con hashes se rompe si cambia el build | El script los recalcula siempre; test e2e que falla si la consola reporta violaciones CSP |
 | Hooks ejecutan un binario de terceros en cada edición | Versión fija (motor 0.1.27) con checksum; se apagan con `/impeccable hooks off` |
 
 ## Entregables, en orden
 
-1. Proyecto base, esquemas, contenido con `PENDIENTE`, gate de producción y tests unitarios.
+1. ~~Proyecto base, esquemas, contenido con `PENDIENTE`, gate de producción y tests unitarios.~~ Hecho (29-nov-2026), más CI y plantilla de captura.
 2. Secciones y estilos (móvil → tableta → escritorio).
-3. Imágenes, SEO/OG, `_headers` con CSP.
+3. Imágenes, SEO/OG y cabeceras con CSP en `vercel.json`.
 4. Tests e2e, capturas y Lighthouse.
-5. README, plantilla de captura y guía de publicación y reversión.
+5. README y guía de publicación y reversión.
