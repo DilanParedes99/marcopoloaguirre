@@ -8,3 +8,4 @@ out/
 .impeccable/hook.cache.json
 *.tsbuildinfo
 next-env.d.ts
+public/fotos/

@@ -8,7 +8,9 @@ estática (Next.js con `output: "export"`), sin backend, sin analítica y sin co
 
 ## Requisitos
 
-Node 22.18 o superior (los scripts de `scripts/` usan la ejecución nativa de TypeScript).
+Node 22.18 o superior para `build`, `content:check` y `content:hash` (usan la ejecución
+nativa de TypeScript). `npm run dev` funciona desde Node 20. Los comandos funcionan en
+Windows, macOS y Linux.
 
 ```bash
 npm ci
@@ -18,8 +20,8 @@ npm ci
 
 | Comando | Qué hace |
 |---|---|
-| `npm run dev` | Servidor local (modo vista previa) con el contenido real |
-| `npm run dev:demo` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
+| `npm run dev` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
+| `npm run dev:real` | Servidor local con el contenido real (`content/`, con sus `PENDIENTE`) |
 | `npm run build` | Build estricto: falla si queda algún `PENDIENTE` o falta la aprobación |
 | `npm run build:preview` | Build de vista previa: acepta pendientes, `noindex` |
 | `npm run build:demo` | Build de vista previa con datos de prueba |
@@ -55,7 +57,7 @@ intenta, el build falla. Para revisar el diseño en Vercel, define
 |---|---|
 | Vercel, producción (`VERCEL_ENV=production`) | Estricto, siempre |
 | Vercel, preview | Vista previa |
-| `npm run dev` | Vista previa |
+| `npm run dev` / `dev:real` | Vista previa |
 | `CONTENT_MODE=preview` o `production` | El indicado (salvo producción en Vercel) |
 | Cualquier otro caso | Estricto |
 

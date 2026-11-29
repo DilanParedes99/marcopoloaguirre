@@ -7,11 +7,11 @@
     "node": ">=22.18 <23"
   },
   "scripts": {
-    "dev": "next dev",
-    "dev:demo": "CONTENT_SOURCE=demo next dev",
-    "build": "node scripts/check-content.ts && next build",
-    "build:preview": "CONTENT_MODE=preview npm run build",
-    "build:demo": "CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",
+    "dev": "cross-env CONTENT_SOURCE=demo node scripts/sync-fotos.mjs && cross-env CONTENT_SOURCE=demo next dev",
+    "dev:real": "node scripts/sync-fotos.mjs && next dev",
+    "build": "node scripts/check-content.ts && node scripts/sync-fotos.mjs && next build",
+    "build:preview": "cross-env CONTENT_MODE=preview npm run build",
+    "build:demo": "cross-env CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",
     "content:check": "node scripts/check-content.ts",
     "content:hash": "node scripts/content-hash.ts",
     "typecheck": "next typegen && tsc --noEmit",
@@ -25,13 +25,14 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "typescript": "6.0.3",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.7",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@types/node": "22.20.7",
+    "cross-env": "10.1.0",
     "tailwindcss": "4.3.5",
-    "@tailwindcss/postcss": "4.3.5",
-    "vitest": "5.1.0",
-    "vite": "8.3.8"
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
   }
 }
