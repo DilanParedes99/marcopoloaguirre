@@ -34,14 +34,33 @@ describe("optimizador de imágenes", () => {
 
   it("recorta a la proporción de su caja y genera AVIF y WebP", async () => {
     const { manifiesto, salida } = await escenario(2000, 1500);
-    const retrato = manifiesto["retrato.jpg"];
+    const retrato = manifiesto["retrato.jpg"].portada;
     expect(retrato.proporcion).toBe("4 / 5");
     const webp = path.join(salida, path.basename(retrato.variantes.webp[0].src));
     const m = await sharp(webp).metadata();
     expect(m.width! / m.height!).toBeCloseTo(4 / 5, 2);
-    expect(manifiesto["g.jpg"].proporcion).toBe("1 / 1");
+    expect(manifiesto["g.jpg"].galeria.proporcion).toBe("1 / 1");
     expect(manifiesto).not.toHaveProperty("PENDIENTE");
     expect(readdirSync(salida).some((f) => f.endsWith(".avif"))).toBe(true);
+  });
+
+  it("la misma foto en portada y galería genera los dos recortes", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "img-"));
+    const contenido = path.join(dir, "content");
+    mkdirSync(path.join(contenido, "fotos"), { recursive: true });
+    writeFileSync(path.join(contenido, "perfil.json"), JSON.stringify({ foto: { archivo: "una.png" } }));
+    writeFileSync(path.join(contenido, "galeria.json"), JSON.stringify({ fotos: [{ archivo: "una.png" }, { archivo: "una.png" }] }));
+    const png = await sharp({ create: { width: 1600, height: 1200, channels: 3, background: "#777" } }).png().toBuffer();
+    writeFileSync(path.join(contenido, "fotos", "una.png"), png);
+    const salida = path.join(dir, "out");
+    const { manifiesto } = await optimizar({ dirContenido: contenido, dirSalida: salida, rutaManifiesto: path.join(dir, "m.json"), log: () => {} });
+    expect(manifiesto["una.png"].portada.proporcion).toBe("4 / 5");
+    expect(manifiesto["una.png"].galeria.proporcion).toBe("1 / 1");
+    for (const [perfil, ratio] of [["portada", 4 / 5], ["galeria", 1]] as const) {
+      const f = path.join(salida, path.basename(manifiesto["una.png"][perfil].variantes.webp[0].src));
+      const m = await sharp(f).metadata();
+      expect(m.width! / m.height!).toBeCloseTo(ratio, 2);
+    }
   });
 
   it("elimina los metadatos EXIF (pueden incluir ubicación GPS)", async () => {

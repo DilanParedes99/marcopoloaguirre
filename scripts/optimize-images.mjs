@@ -45,7 +45,10 @@ export async function optimizar({ dirContenido, dirSalida, rutaManifiesto, log =
   const vigentes = new Set();
   const avisos = [];
 
+  const vistos = new Set();
   for (const { archivo, perfil } of fotosDelContenido(dirContenido)) {
+    if (vistos.has(`${perfil}:${archivo}`)) continue; // la misma foto repetida en la galería
+    vistos.add(`${perfil}:${archivo}`);
     const origen = path.join(dirContenido, "fotos", archivo);
     if (!existsSync(origen)) {
       avisos.push(`No existe ${path.relative(process.cwd(), origen)}`);
@@ -61,7 +64,7 @@ export async function optimizar({ dirContenido, dirSalida, rutaManifiesto, log =
     const base = path.parse(archivo).name;
     const anchos = anchosPara(perfil, ancho, alto);
     if (anchos[anchos.length - 1] < PERFILES[perfil].anchos[1]) {
-      avisos.push(`${archivo}: baja resolución (${ancho}×${alto}); se verá borrosa en pantallas de alta densidad`);
+      avisos.push(`${archivo} (${perfil}): baja resolución (${ancho}×${alto}); se verá borrosa en pantallas de alta densidad`);
     }
 
     const variantes = { avif: [], webp: [] };
@@ -81,7 +84,10 @@ export async function optimizar({ dirContenido, dirSalida, rutaManifiesto, log =
         variantes[formato].push({ ancho: w, src: `/fotos/${nombre}` });
       }
     }
-    manifiesto[archivo] = { perfil, proporcion: `${pw} / ${ph}`, variantes };
+    // Una misma foto puede usarse en la portada y en la galería: cada uso tiene
+    // su propio recorte, así que el manifiesto se indexa por foto y por perfil.
+    manifiesto[archivo] ??= {};
+    manifiesto[archivo][perfil] = { proporcion: `${pw} / ${ph}`, variantes };
   }
 
   // Borra variantes de fotos que ya no se usan.
@@ -92,7 +98,8 @@ export async function optimizar({ dirContenido, dirSalida, rutaManifiesto, log =
   mkdirSync(path.dirname(rutaManifiesto), { recursive: true });
   writeFileSync(rutaManifiesto, `${JSON.stringify(manifiesto, null, 2)}\n`);
   for (const a of avisos) log(`Aviso: ${a}`);
-  log(`Fotos optimizadas: ${Object.keys(manifiesto).length} (${vigentes.size} archivos)`);
+  const usos = Object.values(manifiesto).reduce((n, m) => n + Object.keys(m).length, 0);
+  log(`Fotos optimizadas: ${Object.keys(manifiesto).length} foto(s), ${usos} recorte(s), ${vigentes.size} archivos`);
   return { manifiesto, avisos };
 }
 

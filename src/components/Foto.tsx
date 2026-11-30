@@ -11,6 +11,7 @@ type Props = {
 };
 
 const CAJA = { "4/5": "aspect-[4/5]", "1/1": "aspect-square" } as const;
+const PERFIL = { "4/5": "portada", "1/1": "galeria" } as const;
 
 /**
  * La caja reserva su espacio con aspect-ratio antes de que cargue la imagen
@@ -27,7 +28,7 @@ export function Foto({ foto, proporcion, sizes, prioridad = false }: Props) {
       </div>
     );
   }
-  const { variantes } = imagen(foto.archivo);
+  const { variantes } = imagen(foto.archivo, PERFIL[proporcion]);
   const mayor = variantes.webp[variantes.webp.length - 1]!;
   const [pw, ph] = proporcion.split("/").map(Number) as [number, number];
   return (
