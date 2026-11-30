@@ -12,7 +12,8 @@ let cache: Record<string, Partial<Record<Perfil, Imagen>>> | undefined;
 
 /** Manifiesto que escribe scripts/optimize-images.mjs antes de next build / next dev. */
 export function imagen(archivo: string, perfil: Perfil): Imagen {
-  if (cache === undefined) {
+  // En `next dev` se relee siempre: scripts/dev.mjs lo regenera al cambiar content/.
+  if (cache === undefined || process.env.NODE_ENV === "development") {
     const ruta = path.join(process.cwd(), "generated", "imagenes.json");
     if (!existsSync(ruta)) {
       throw new Error("Falta generated/imagenes.json. Ejecuta `node scripts/optimize-images.mjs` (lo hacen npm run dev y npm run build).");

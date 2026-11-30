@@ -71,10 +71,14 @@ const archivoFoto = z.union([
   pendiente,
   z
     .string()
-    .regex(
-      /^[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp|avif)$/,
-      "Nombre de archivo en content/fotos/: minúsculas, números, '.', '-', '_' y extensión jpg, png, webp o avif",
-    ),
+    .refine((a) => !/[\\/]/.test(a), {
+      message:
+        "Escribe solo el nombre del archivo, sin carpetas: copia la foto a content/fotos/ y pon, por ejemplo, \"1.jpg\"",
+    })
+    .refine((a) => /[\\/]/.test(a) || /^[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp|avif)$/.test(a), {
+      message:
+        "Nombre de archivo en content/fotos/: minúsculas, números, '.', '-', '_' y extensión jpg, png, webp o avif",
+    }),
 ]);
 
 export const autorizacionSchema = z.strictObject({

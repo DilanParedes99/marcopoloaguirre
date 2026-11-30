@@ -7,8 +7,8 @@
     "node": ">=22.18 <23"
   },
   "scripts": {
-    "dev": "node scripts/optimize-images.mjs && next dev",
-    "dev:demo": "cross-env CONTENT_SOURCE=demo node scripts/optimize-images.mjs && cross-env CONTENT_SOURCE=demo next dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:demo": "node scripts/dev.mjs --demo",
     "build": "node scripts/check-content.ts && node scripts/optimize-images.mjs && next build && node scripts/csp.mjs",
     "build:preview": "cross-env CONTENT_MODE=preview npm run build",
     "build:demo": "cross-env CONTENT_SOURCE=demo CONTENT_MODE=preview npm run build",

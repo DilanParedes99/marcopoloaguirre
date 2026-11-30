@@ -80,8 +80,13 @@ export function cargarContenido(opciones: Opciones = {}): Resultado {
 
 let cache: Resultado | undefined;
 
-/** Versión con caché para las páginas: el build lee y valida una sola vez. */
+/**
+ * Para las páginas. En el build lee y valida una sola vez; en `next dev` lee en
+ * cada petición, para que un cambio en content/ (o un git pull) se vea al
+ * recargar sin reiniciar el servidor.
+ */
 export function contenido(): Resultado {
+  if (process.env.NODE_ENV === "development") return cargarContenido();
   cache ??= cargarContenido();
   return cache;
 }
