@@ -15,7 +15,8 @@
     "content:check": "node scripts/check-content.ts",
     "content:hash": "node scripts/content-hash.ts",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "diagnostico": "node scripts/diagnostico.mjs"
   },
   "dependencies": {
     "@fontsource/montserrat": "5.3.0",
