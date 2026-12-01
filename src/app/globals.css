@@ -5,6 +5,10 @@
   --color-blanco: #ffffff;
   --color-azul: #031d2d;
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  /* Curvas de movimiento (guía de animación de Emil Kowalski). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 /*
@@ -77,17 +81,127 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/* ------------------------------------------------------------------ */
+/* Galería: miniaturas                                                 */
+/* ------------------------------------------------------------------ */
+
+/* Zoom leve al pasar el ratón: solo con puntero fino y sin "reducir movimiento". */
+@media (hover: hover) and (pointer: fine) {
+  .miniatura-lupa {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  .group:hover .miniatura-lupa,
+  .group:focus-visible .miniatura-lupa {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .miniatura-img {
+    transition: transform 300ms var(--ease-out);
+  }
+  .group:hover .miniatura-img,
+  .group:focus-visible .miniatura-img {
+    transform: scale(1.03);
   }
 }
 
+/*
+ * Aparición al hacer scroll. Solo donde el navegador soporta animaciones
+ * ligadas al scroll; en el resto el contenido simplemente está visible.
+ * Con "reducir movimiento": solo opacidad, sin desplazamiento.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revelar {
+      animation: revelar var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .revelar {
+      animation: revelar-suave linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes revelar-suave {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Galería: visor a pantalla completa (popover nativo)                 */
+/* ------------------------------------------------------------------ */
+
+.visor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Fundido del fondo; el contenido además crece de 0.96 a 1 (modal: centrado). */
+  opacity: 1;
+  transition:
+    opacity 250ms var(--ease-out),
+    overlay 250ms allow-discrete,
+    display 250ms allow-discrete;
+}
+.visor:not(:popover-open) {
+  opacity: 0;
+}
+@starting-style {
+  .visor:popover-open {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visor .visor-contenido {
+    transition: transform 250ms var(--ease-out);
+  }
+  .visor:not(:popover-open) .visor-contenido {
+    transform: scale(0.96);
+  }
+  @starting-style {
+    .visor:popover-open .visor-contenido {
+      transform: scale(0.96);
+    }
+  }
+}
+/* Con "reducir movimiento" queda solo el fundido, más corto. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
+  .visor {
+    transition-duration: 150ms;
+  }
+}
+
+/* visor.js bloquea el scroll de la página mientras el visor está abierto. */
+.visor-abierto,
+.visor-abierto body {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

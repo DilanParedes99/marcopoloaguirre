@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-export type Variante = { ancho: number; src: string };
-export type Perfil = "portada" | "galeria";
+export type Variante = { ancho: number; alto: number; src: string };
+export type Perfil = "portada" | "destacada" | "galeria" | "detalle";
 export type Imagen = {
   proporcion: string;
   variantes: { avif: Variante[]; webp: Variante[] };

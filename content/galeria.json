@@ -8,7 +8,8 @@
         "otorgadaPor": "PENDIENTE",
         "fecha": "PENDIENTE",
         "referencia": "PENDIENTE"
-      }
+      },
+      "pie": "PENDIENTE: qué ocurre y dónde"
     },
     {
       "archivo": "image.png",
@@ -18,7 +19,8 @@
         "otorgadaPor": "PENDIENTE",
         "fecha": "PENDIENTE",
         "referencia": "PENDIENTE"
-      }
+      },
+      "pie": "PENDIENTE: qué ocurre y dónde"
     },
     {
       "archivo": "image.png",
@@ -28,7 +30,8 @@
         "otorgadaPor": "PENDIENTE",
         "fecha": "PENDIENTE",
         "referencia": "PENDIENTE"
-      }
+      },
+      "pie": "PENDIENTE: qué ocurre y dónde"
     },
     {
       "archivo": "image.png",
@@ -38,7 +41,9 @@
         "otorgadaPor": "PENDIENTE",
         "fecha": "PENDIENTE",
         "referencia": "PENDIENTE"
-      }
+      },
+      "pie": "PENDIENTE: qué ocurre y dónde"
     }
-  ]
+  ],
+  "descripcion": "PENDIENTE: una frase que presente los recorridos y encuentros con vecinos"
 }

@@ -8,7 +8,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Reunión de ejemplo con vecinos en la plaza principal de una colonia",
+      "fecha": "2026-10-18"
     },
     {
       "archivo": "galeria-2.jpg",
@@ -18,7 +20,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Sesión de ejemplo en el pleno del Congreso",
+      "fecha": "2026-10-14"
     },
     {
       "archivo": "galeria-3.jpg",
@@ -28,7 +32,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Recorrido de ejemplo por calles con baches reportados",
+      "fecha": "2026-09-30"
     },
     {
       "archivo": "galeria-4.jpg",
@@ -38,7 +44,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Entrega de ejemplo de solicitudes ciudadanas",
+      "fecha": "2026-09-12"
     },
     {
       "archivo": "galeria-5.jpg",
@@ -48,7 +56,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Foro de ejemplo sobre movilidad",
+      "fecha": "2026-08-27"
     },
     {
       "archivo": "galeria-6.jpg",
@@ -58,7 +68,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Visita de ejemplo a una biblioteca pública",
+      "fecha": "2026-08-10"
     },
     {
       "archivo": "galeria-7.jpg",
@@ -68,7 +80,8 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Conversación de ejemplo con comerciantes del mercado"
     },
     {
       "archivo": "galeria-8.jpg",
@@ -78,7 +91,9 @@
         "otorgadaPor": "Autorización de prueba",
         "fecha": "2026-11-01",
         "referencia": "Documento de prueba DEMO-001"
-      }
+      },
+      "pie": "Conferencia de prensa de ejemplo"
     }
-  ]
+  ],
+  "descripcion": "Datos de prueba: recorridos, reuniones y foros de ejemplo con vecinos para revisar cómo se presenta el trabajo en territorio."
 }

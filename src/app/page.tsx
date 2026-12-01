@@ -41,13 +41,15 @@ export default function Page() {
         </Seccion>
 
         <Seccion id="galeria" titulo="Galería" superficie="guinda" divisoria>
-          <Galeria fotos={c.galeria.fotos} />
+          <Galeria galeria={c.galeria} />
         </Seccion>
 
         <Redes redes={c.redes} revision={revision} />
       </main>
       <Pie perfil={c.perfil} legal={c.legal} />
       <DatosEstructurados c={c} url={urlBase().toString()} />
+      {/* Mejora progresiva del visor de la galería (ver public/visor.js). */}
+      <script src="/visor.js" defer />
     </>
   );
 }

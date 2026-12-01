@@ -28,7 +28,7 @@ export function Portada({ perfil }: { perfil: Contenido["perfil"] }) {
         <figure className="w-full md:max-w-[480px] lg:max-w-[440px] lg:justify-self-end">
           <Foto
             foto={perfil.foto}
-            proporcion="4/5"
+            perfil="portada"
             sizes="(min-width: 1024px) 440px, (min-width: 768px) 480px, calc(100vw - 48px)"
             prioridad
           />
