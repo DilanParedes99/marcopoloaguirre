@@ -37,7 +37,20 @@ export function Foto({ foto, perfil, sizes, prioridad = false, claseImg = "" }: 
       </div>
     );
   }
-  const { variantes } = imagen(foto.archivo, perfil);
+  const procesada = imagen(foto.archivo, perfil);
+  if (!procesada) {
+    // Solo ocurre en `npm run dev` (en el build es un error): avisa en vez de romper la página.
+    return (
+      <div
+        className={`${CAJA[perfil] || "aspect-[3/2] rounded-lg"} flex items-center justify-center bg-current/10 p-4 text-center text-sm`}
+        role="img"
+        aria-label={foto.alt}
+      >
+        Foto sin procesar. Reinicia npm run dev.
+      </div>
+    );
+  }
+  const { variantes } = procesada;
   const mayor = variantes.webp[variantes.webp.length - 1]!;
   const detalle = perfil === "detalle";
   return (
