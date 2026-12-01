@@ -32,7 +32,6 @@ export function Portada({ perfil }: { perfil: Contenido["perfil"] }) {
             sizes="(min-width: 1024px) 440px, (min-width: 768px) 480px, calc(100vw - 48px)"
             prioridad
           />
-          <figcaption className="mt-2 text-xs">Foto: {perfil.foto.credito}</figcaption>
         </figure>
       </Contenedor>
     </header>
