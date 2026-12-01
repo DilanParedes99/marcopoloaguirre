@@ -13,7 +13,7 @@
     },
     {
       "archivo": "2.jpg",
-      "alt": "Encuentro con vecinos: un hombre de camisa blanca saluda de mano a una mujer; al lado, un niño de gorra verde y un señor con sombrero",
+      "alt": "Hombre de chaleco guinda saluda sonriente a una mujer en la calle; detrás, vecinos formados",
       "credito": "Equipo de comunicación social de Marco Polo Aguirre",
       "autorizacion": {
         "otorgadaPor": "Equipo de comunicación social de Marco Polo Aguirre",
@@ -24,7 +24,7 @@
     },
     {
       "archivo": "1.jpg",
-      "alt": "Encuentro con vecinos: un hombre de camisa blanca saluda de mano a una mujer; al lado, un niño de gorra verde y un señor con sombrero",
+      "alt": "Hombre de camisa blanca saluda de mano a un señor de sombrero frente a un grupo de vecinas, al aire libre",
       "credito": "Equipo de comunicación social de Marco Polo Aguirre",
       "autorizacion": {
         "otorgadaPor": "Equipo de comunicación social de Marco Polo Aguirre",
@@ -35,7 +35,7 @@
     },
     {
       "archivo": "3.jpg",
-      "alt": "Encuentro con vecinos: un hombre de camisa blanca saluda de mano a una mujer; al lado, un niño de gorra verde y un señor con sombrero",
+      "alt": "Hombre de chaleco guinda habla de pie ante un grupo de personas sentadas en un salón",
       "credito": "Equipo de comunicación social de Marco Polo Aguirre",
       "autorizacion": {
         "otorgadaPor": "Equipo de comunicación social de Marco Polo Aguirre",
@@ -46,4 +46,4 @@
     }
   ],
   "descripcion": "MPA: una frase que presente los recorridos y encuentros con vecinos"
- }
+}

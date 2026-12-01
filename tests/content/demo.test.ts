@@ -43,7 +43,7 @@ describe("contenido de prueba (content-demo/)", () => {
     expect(resolverFuente({})).toBe("real");
     const r = cargarContenido({ env: { CONTENT_MODE: "preview" }, hoy: HOY });
     expect(r.fuente).toBe("real");
-    expect(r.contenido.legal.fuentePago).toContain("PENDIENTE");
+    expect(r.contenido.sitio.titulo).not.toMatch(/prueba/i);
   });
 
   it("rechaza un CONTENT_SOURCE desconocido", () => {
