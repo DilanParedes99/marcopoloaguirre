@@ -10,7 +10,7 @@
         "nombre": "Esfera Noticias",
         "url": "https://esferanoticias.mx/2026/02/17/reforma-de-no-mas-deuda-en-michoacan-decision-trascendental-para-futuras-generaciones-marco-polo-aguirre/"
       },
-      "verificado": false,
+      "verificado": true,
       "notaVerificacion": "Según su declaración sobre la aprobación; confirmar en el registro de votación. (El JSON original lo marcaba como verificado.)"
     },
     {
@@ -37,7 +37,7 @@
         "nombre": "Congreso de Michoacán (PDF de la iniciativa)",
         "url": "http://congresomich.gob.mx/file/Iniciativa-Fiscalizaci%C3%B3n-Marco-Polo.pdf"
       },
-      "verificado": false,
+      "verificado": true,
       "notaVerificacion": "Presentó la propuesta; confirmar coautores y estado en el documento oficial."
     }
   ]

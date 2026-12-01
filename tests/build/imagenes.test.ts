@@ -30,6 +30,7 @@ describe("optimizador de imágenes", () => {
     expect(anchosPara("portada", 3000, 4000)).toEqual([400, 800, 1200]);
     expect(anchosPara("portada", 900, 2000)).toEqual([400, 800]);
     expect(anchosPara("galeria", 300, 300)).toEqual([300]);
+    expect(anchosPara("detalle", 1800, 1200)).toEqual([960, 1600]);
   });
 
   it("recorta a la proporción de su caja y genera AVIF y WebP", async () => {
@@ -39,7 +40,9 @@ describe("optimizador de imágenes", () => {
     const webp = path.join(salida, path.basename(retrato.variantes.webp[0].src));
     const m = await sharp(webp).metadata();
     expect(m.width! / m.height!).toBeCloseTo(4 / 5, 2);
-    expect(manifiesto["g.jpg"].galeria.proporcion).toBe("1 / 1");
+    // g.jpg es la primera de la galería: va destacada (3:2) y además sin recorte.
+    expect(manifiesto["g.jpg"].destacada.proporcion).toBe("3 / 2");
+    expect(manifiesto["g.jpg"].detalle.proporcion).toBe("original");
     expect(manifiesto).not.toHaveProperty("PENDIENTE");
     expect(readdirSync(salida).some((f) => f.endsWith(".avif"))).toBe(true);
   });
@@ -49,9 +52,10 @@ describe("optimizador de imágenes", () => {
     const contenido = path.join(dir, "content");
     mkdirSync(path.join(contenido, "fotos"), { recursive: true });
     writeFileSync(path.join(contenido, "perfil.json"), JSON.stringify({ foto: { archivo: "una.png" } }));
-    writeFileSync(path.join(contenido, "galeria.json"), JSON.stringify({ fotos: [{ archivo: "una.png" }, { archivo: "una.png" }] }));
+    writeFileSync(path.join(contenido, "galeria.json"), JSON.stringify({ fotos: [{ archivo: "otra.png" }, { archivo: "una.png" }] }));
     const png = await sharp({ create: { width: 1600, height: 1200, channels: 3, background: "#777" } }).png().toBuffer();
     writeFileSync(path.join(contenido, "fotos", "una.png"), png);
+    writeFileSync(path.join(contenido, "fotos", "otra.png"), png);
     const salida = path.join(dir, "out");
     const { manifiesto } = await optimizar({ dirContenido: contenido, dirSalida: salida, rutaManifiesto: path.join(dir, "m.json"), log: () => {} });
     expect(manifiesto["una.png"].portada.proporcion).toBe("4 / 5");
@@ -61,6 +65,15 @@ describe("optimizador de imágenes", () => {
       const m = await sharp(f).metadata();
       expect(m.width! / m.height!).toBeCloseTo(ratio, 2);
     }
+  });
+
+  it("la vista de detalle conserva la proporción original", async () => {
+    const { manifiesto, salida } = await escenario(1800, 1200);
+    const det = manifiesto["g.jpg"].detalle.variantes.webp;
+    expect(det.map((v: { ancho: number }) => v.ancho)).toEqual([960, 1600]);
+    const m = await sharp(path.join(salida, path.basename(det[0].src))).metadata();
+    expect(m.width! / m.height!).toBeCloseTo(1800 / 1200, 2);
+    expect(det[0].alto).toBe(640);
   });
 
   it("elimina los metadatos EXIF (pueden incluir ubicación GPS)", async () => {

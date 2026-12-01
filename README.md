@@ -60,6 +60,21 @@ la galería), sin agrandar el original y **sin metadatos EXIF** (las fotos de ce
 pueden traer la ubicación GPS). Los nombres llevan un hash: si cambias una foto,
 cambia la URL.
 
+## Galería
+
+La primera foto de `content/galeria.json` va **destacada** (3:2) con su fecha y pie al
+lado; el resto, en cuadrícula. Cada foto puede llevar `pie` (qué ocurre y dónde) y
+`fecha`, ambos opcionales, y la galería una `descripcion` de introducción.
+
+Al tocar una foto se abre un visor a pantalla completa con la imagen sin recortar
+(hasta 2400 px). Usa la API nativa de *popover*: abre, cierra y responde a Esc sin
+JavaScript. `public/visor.js` (mejora progresiva, ~1 KB) añade Anterior/Siguiente
+sin apilar visores, flechas ← →, foco en «Cerrar» y bloqueo del scroll del fondo.
+
+Animaciones (CSS, curvas de la guía de Emil Kowalski): zoom de 1.03 al pasar el ratón
+(solo con puntero), aparición suave al hacer scroll donde el navegador lo soporta, y
+fundido de 250 ms del visor. Con «reducir movimiento» solo quedan fundidos.
+
 ## Seguridad y SEO
 
 - `scripts/csp.mjs` corre después de `next build` y escribe en cada página una

@@ -34,7 +34,12 @@ const leer = (n) => JSON.parse(readFileSync(path.join(raiz, fuente, n), "utf8"))
 const pedidas = [];
 try {
   pedidas.push({ archivo: leer("perfil.json").foto.archivo, perfil: "portada" });
-  for (const f of leer("galeria.json").fotos) pedidas.push({ archivo: f.archivo, perfil: "galeria" });
+  // Igual que scripts/optimize-images.mjs: la primera de la galería va destacada (3:2),
+  // el resto en cuadrícula (1:1), y todas tienen además la vista ampliada ("detalle").
+  leer("galeria.json").fotos.forEach((f, i) => {
+    pedidas.push({ archivo: f.archivo, perfil: i === 0 ? "destacada" : "galeria" });
+    pedidas.push({ archivo: f.archivo, perfil: "detalle" });
+  });
 } catch (e) {
   mal(`No se pudo leer ${fuente}/perfil.json o galeria.json: ${e instanceof Error ? e.message : e}`, "Revisa que el JSON sea válido (comas, comillas).");
 }
@@ -46,7 +51,10 @@ const rutaManifiesto = path.join(raiz, "generated", "imagenes.json");
 if (existsSync(rutaManifiesto)) manifiesto = JSON.parse(readFileSync(rutaManifiesto, "utf8"));
 else mal("No existe generated/imagenes.json", "Lo crea npm run dev al arrancar; si falla, mira el error de sharp arriba.");
 
+const revisadas = new Set();
 for (const { archivo, perfil } of pedidas) {
+  if (revisadas.has(`${perfil}:${archivo}`)) continue;
+  revisadas.add(`${perfil}:${archivo}`);
   const etiqueta = `${perfil}: "${archivo}"`;
   if (archivo === "PENDIENTE") {
     console.log(`  --     ${etiqueta} (sin foto asignada)`);

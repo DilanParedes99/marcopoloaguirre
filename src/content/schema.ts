@@ -87,20 +87,54 @@ export const autorizacionSchema = z.strictObject({
   referencia: textoCorto(300),
 });
 
-export const fotoSchema = z
-  .strictObject({
-    archivo: archivoFoto,
-    alt: textoCorto(250),
-    credito: textoCorto(160),
-    autorizacion: autorizacionSchema,
+const fotoBase = z.strictObject({
+  archivo: archivoFoto,
+  alt: textoCorto(250),
+  credito: textoCorto(160),
+  autorizacion: autorizacionSchema,
+});
+
+const altDescriptivo = <T extends { archivo: string; alt: string }>(f: T) =>
+  f.archivo === PENDIENTE || f.alt.toLowerCase() !== f.archivo.toLowerCase();
+const errorAlt = {
+  message: "El texto alternativo debe describir la foto, no repetir el nombre del archivo",
+  path: ["alt"],
+};
+
+export const fotoSchema = fotoBase.refine(altDescriptivo, errorAlt);
+
+/** Foto de la galería: además cuenta qué estaba pasando. */
+export const fotoGaleriaSchema = fotoBase
+  .extend({
+    /** Pie visible: qué ocurre y dónde (p. ej. "Recorrido con vecinos de la colonia X"). */
+    pie: textoCorto(160).optional(),
+    fecha: fecha.optional(),
   })
-  .refine((f) => f.archivo === PENDIENTE || f.alt.toLowerCase() !== f.archivo.toLowerCase(), {
-    message: "El texto alternativo debe describir la foto, no repetir el nombre del archivo",
-    path: ["alt"],
-  });
+  .refine(altDescriptivo, errorAlt);
+
+/** Dominios que nunca pueden ser la dirección de este sitio. */
+const REDES = ["facebook.com", "instagram.com", "x.com", "twitter.com", "tiktok.com", "youtube.com", "wa.me", "linktr.ee"];
+
+/**
+ * Dirección propia de la landing (dominio raíz). De ella salen la URL canónica,
+ * og:url y la imagen para compartir; si apuntara a otra página, las redes no
+ * encontrarían la imagen.
+ */
+const urlDelSitio = z.union([
+  pendiente,
+  httpsUrl
+    .refine((u) => {
+      const host = new URL(u).hostname.toLowerCase();
+      return !REDES.some((d) => host === d || host.endsWith(`.${d}`));
+    }, "Debe ser la dirección de esta landing (p. ej. https://marcopoloaguirre.mx), no una red social. Las redes van en redes.json")
+    .refine((u) => {
+      const url = new URL(u);
+      return url.pathname === "/" && url.search === "" && url.hash === "";
+    }, "Solo el dominio, sin rutas ni parámetros (p. ej. https://marcopoloaguirre.mx)"),
+]);
 
 export const sitioSchema = z.strictObject({
-  url: urlOPendiente,
+  url: urlDelSitio,
   titulo: textoCorto(70),
   descripcion: textoCorto(200),
 });
@@ -169,7 +203,10 @@ export const accionesSchema = z.strictObject({
 });
 
 export const galeriaSchema = z.strictObject({
-  fotos: z.array(fotoSchema).min(1, "Captura al menos una foto"),
+  /** Frase breve bajo el título que da contexto al conjunto de fotos. */
+  descripcion: textoCorto(240).optional(),
+  /** La primera foto se muestra destacada. */
+  fotos: z.array(fotoGaleriaSchema).min(1, "Captura al menos una foto"),
 });
 
 const red = (dominio: string) => z.strictObject({ url: redSocial(dominio), ...verificacion });
@@ -204,6 +241,7 @@ export const contenidoSchema = z.strictObject({
 
 export type Contenido = z.infer<typeof contenidoSchema>;
 export type Foto = z.infer<typeof fotoSchema>;
+export type FotoGaleria = z.infer<typeof fotoGaleriaSchema>;
 export type Accion = z.infer<typeof accionSchema>;
 
 /** Nombre de cada archivo en content/ y la clave que ocupa en Contenido. */

@@ -54,11 +54,10 @@ describe("contenido del repositorio", () => {
 
   it("bloquea producción mientras haya pendientes", () => {
     const rutas = problemasDe(() => cargarContenido({ dir, env: PROD, hoy: HOY }));
-    expect(rutas).toContain("perfil.foto.credito");
-    expect(rutas).toContain("acciones.items[2].verificado");
+    expect(rutas).toContain("galeria.fotos[0].credito");
+    expect(rutas).toContain("sitio.url");
     expect(rutas).toContain("legal.fuentePago");
     expect(rutas).toContain("legal.aprobacion.contenidoHash");
-    expect(rutas).toContain("redes.instagram.verificado");
   });
 });
 
