@@ -23,10 +23,6 @@ export function Pie({ perfil, legal }: Pick<Contenido, "perfil" | "legal">) {
               </div>
             ))}
           </dl>
-          <div>
-            <h2 className="font-semibold">Aviso legal</h2>
-            <p className="mt-1 max-w-[65ch]">{legal.avisoLegal}</p>
-          </div>
         </div>
       </Contenedor>
     </footer>
