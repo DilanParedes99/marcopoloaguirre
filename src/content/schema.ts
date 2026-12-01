@@ -112,8 +112,29 @@ export const fotoGaleriaSchema = fotoBase
   })
   .refine(altDescriptivo, errorAlt);
 
+/** Dominios que nunca pueden ser la dirección de este sitio. */
+const REDES = ["facebook.com", "instagram.com", "x.com", "twitter.com", "tiktok.com", "youtube.com", "wa.me", "linktr.ee"];
+
+/**
+ * Dirección propia de la landing (dominio raíz). De ella salen la URL canónica,
+ * og:url y la imagen para compartir; si apuntara a otra página, las redes no
+ * encontrarían la imagen.
+ */
+const urlDelSitio = z.union([
+  pendiente,
+  httpsUrl
+    .refine((u) => {
+      const host = new URL(u).hostname.toLowerCase();
+      return !REDES.some((d) => host === d || host.endsWith(`.${d}`));
+    }, "Debe ser la dirección de esta landing (p. ej. https://marcopoloaguirre.mx), no una red social. Las redes van en redes.json")
+    .refine((u) => {
+      const url = new URL(u);
+      return url.pathname === "/" && url.search === "" && url.hash === "";
+    }, "Solo el dominio, sin rutas ni parámetros (p. ej. https://marcopoloaguirre.mx)"),
+]);
+
 export const sitioSchema = z.strictObject({
-  url: urlOPendiente,
+  url: urlDelSitio,
   titulo: textoCorto(70),
   descripcion: textoCorto(200),
 });

@@ -38,6 +38,8 @@ describe("esquema de contenido", () => {
     ["fuente de verificación que no es URL", (c) => { c.biografia.fuentes = ["wikipedia"]; }, "biografia.fuentes.0"],
     ["biografía de más de 120 palabras", (c) => { c.biografia.texto = "palabra ".repeat(121); }, "biografia.texto"],
     ["campo no previsto", (c) => { (c.perfil as Record<string, unknown>).lema = "x"; }, "perfil"],
+    ["dirección del sitio en Facebook", (c) => { c.sitio.url = "https://www.facebook.com/MarcoPoloAguirreChavez"; }, "sitio.url"],
+    ["dirección del sitio con ruta", (c) => { c.sitio.url = "https://ejemplo.mx/landing"; }, "sitio.url"],
     ["hash mal formado", (c) => { c.legal.aprobacion.contenidoHash = "abc"; }, "legal.aprobacion.contenidoHash"],
   ])("rechaza %s", (_nombre, mutar, ruta) => {
     expect(errores(mutar)).toContain(ruta);
