@@ -37,17 +37,20 @@
     ir(visor, boton.getAttribute("popovertarget"));
   });
 
+  // El bloqueo de scroll refleja el estado REAL en cada evento: el navegador
+  // agrupa los eventos "toggle" si abrir y cerrar ocurren muy seguidos (p. ej.
+  // flechas rápidas y Esc), así que no se deduce del evento sino que se consulta.
+  const sincronizar = () => document.documentElement.classList.toggle("visor-abierto", abierto() !== null);
+
   // "toggle" no burbujea: se escucha en fase de captura.
   document.addEventListener(
     "toggle",
     (e) => {
       const visor = e.target;
       if (!(visor instanceof HTMLElement) || !visor.hasAttribute("data-visor")) return;
-      if (e.newState === "open") {
-        document.documentElement.classList.add("visor-abierto");
+      sincronizar();
+      if (e.newState === "open" && visor.matches(":popover-open")) {
         visor.querySelector("[data-visor-cerrar]")?.focus({ preventScroll: true });
-      } else if (!abierto()) {
-        document.documentElement.classList.remove("visor-abierto");
       }
     },
     true,

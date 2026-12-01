@@ -10,3 +10,5 @@ out/
 next-env.d.ts
 public/fotos/
 generated/
+test-results/
+playwright-report/
