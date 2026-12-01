@@ -1,0 +1,173 @@
+{
+  "_meta": {
+    "proposito": "Datos de prueba para maquetar. No publicar sin validación del equipo y revisión legal.",
+    "consultadoEn": "2026-11-28",
+    "aprobacionLegal": false,
+    "confirmadoPorUsuario": "2026-11-28"
+  },
+  "nav": {
+    "marca": "MPA",
+    "enlaces": [
+      { "texto": "Biografía", "href": "#bio" },
+      { "texto": "Trayectoria", "href": "#trayectoria" },
+      { "texto": "Acciones", "href": "#acciones" },
+      { "texto": "Galería", "href": "#galeria" },
+      { "texto": "Redes sociales", "href": "#redes", "textoMovil": "Redes" }
+    ]
+  },
+  "portada": {
+    "nombreDestacado": ["Marco", "Polo"],
+    "apellidos": "Aguirre Chávez",
+    "cargo": "Diputado local · Distrito 10, Morelia",
+    "foto": {
+      "src": "/placeholder/retrato.svg",
+      "alt": "Marcador de posición para el retrato",
+      "credito": "Marcador de posición (sin fotografía real)",
+      "autorizada": false,
+      "esMarcador": true
+    },
+    "verificado": true,
+    "fuentes": [
+      "https://www.quadratin.com.mx/politicas/va-marco-polo-aguirre-por-la-coordinacion-de-morena-en-morelia/"
+    ]
+  },
+  "biografia": {
+    "corta": "Marco Polo Aguirre Chávez (Uruapan, Michoacán, 1979) es licenciado en Derecho por la Universidad Michoacana de San Nicolás de Hidalgo, con maestría en Derecho Fiscal por la Universidad de Guanajuato. Ha sido diputado local y federal. Actualmente es diputado local por el Distrito 10 de Morelia.",
+    "estudios": [
+      {
+        "grado": "Licenciatura en Derecho",
+        "institucion": "Universidad Michoacana de San Nicolás de Hidalgo",
+        "periodo": "1999-2004"
+      },
+      {
+        "grado": "Maestría en Derecho Fiscal",
+        "institucion": "Universidad de Guanajuato",
+        "periodo": "2007-2009"
+      }
+    ],
+    "verificado": true,
+    "fuentes": [
+      "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez",
+      "https://www.wikidata.org/wiki/Q78807714",
+      "https://sitllxiii.diputados.gob.mx/curricula.php?dipt=173"
+    ]
+  },
+  "trayectoria": [
+    {
+      "periodo": "2024-actualidad",
+      "cargo": "Diputado local, Distrito 10 (Morelia Noroeste)",
+      "partido": "Postulado por la coalición Morena-PT-PVEM",
+      "nota": "En el Congreso figura en la Representación Parlamentaria.",
+      "destacado": true,
+      "verificado": false,
+      "fuentes": [
+        "https://encuentrodemichoacan.com/marco-polo-aguirre-registra-42-en-cercania-ciudadana-en-morelia/",
+        "https://app.sabervotar.mx/candidato/marco-polo-aguirre-chavez/diputados-locales-mayoria/michoacan",
+        "https://bajio.quadratin.com.mx/gana-4t-los-4-distritos-locales-de-morelia-en-2-desbanco-a-pan-y-pri/"
+      ]
+    },
+    {
+      "periodo": "2021-2024",
+      "cargo": "Diputado local, Distrito X (Morelia Noroeste), LXXV Legislatura",
+      "partido": "Postulado por la coalición PRI-PAN-PRD",
+      "nota": "Renunció al PRI en noviembre de 2022 y pasó a la Representación Parlamentaria.",
+      "destacado": false,
+      "verificado": false,
+      "fuentes": [
+        "http://congresomich.gob.mx/dip-marco-polo-aguirre-chavez/",
+        "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez",
+        "https://cambiodemichoacan.com.mx/2024/02/21/morelia-la-disputa-distrital/"
+      ]
+    },
+    {
+      "periodo": "2018-2021",
+      "cargo": "Diputado local plurinominal, LXXIV Legislatura",
+      "partido": "PRI",
+      "destacado": false,
+      "verificado": true,
+      "fuentes": ["https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez"]
+    },
+    {
+      "periodo": "2015-2018",
+      "cargo": "Diputado federal, Distrito 8 de Michoacán, LXIII Legislatura",
+      "partido": "PRI",
+      "nota": "Solicitó licencia en febrero de 2018.",
+      "destacado": true,
+      "verificado": true,
+      "fuentes": [
+        "http://sil.gobernacion.gob.mx/Librerias/pp_PerfilLegislador.php?Referencia=9218722",
+        "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez"
+      ]
+    },
+    {
+      "periodo": "2012-2015",
+      "cargo": "Diputado local, LXXII Legislatura de Michoacán",
+      "partido": "PRI",
+      "destacado": true,
+      "verificado": true,
+      "fuentes": ["https://sitllxiii.diputados.gob.mx/curricula.php?dipt=173"]
+    }
+  ],
+  "acciones": [
+    {
+      "fecha": "2026-02-17",
+      "fechaTipo": "publicacion",
+      "titulo": "Reforma constitucional «No más deuda»",
+      "descripcion": "El Congreso de Michoacán aprobó la reforma. Aguirre la defendió como una medida para ordenar las finanzas estatales pensando en futuras generaciones.",
+      "rol": "voto",
+      "detalleRol": "Según su declaración sobre la aprobación; confirmar en el registro de votación.",
+      "verificado": true,
+      "fuentes": [
+        "https://esferanoticias.mx/2026/02/17/reforma-de-no-mas-deuda-en-michoacan-decision-trascendental-para-futuras-generaciones-marco-polo-aguirre/"
+      ]
+    },
+    {
+      "fecha": "2025-07-14",
+      "fechaTipo": "publicacion",
+      "titulo": "Reforma sobre pueblos indígenas y afromexicanos",
+      "descripcion": "Iniciativa para modificar los artículos 50, 54 Bis y 61 de la Ley Orgánica Municipal. La presentó la diputada Eréndira Isauro Hernández. No consta su aprobación.",
+      "rol": "otro",
+      "detalleRol": "Respaldó la propuesta; la fuente no lo identifica como coautor.",
+      "verificado": true,
+      "fuentes": ["https://sobrecontexto.com/?p=16028"]
+    },
+    {
+      "fecha": "2020-12-03",
+      "fechaTipo": "documento",
+      "titulo": "Iniciativa sobre fiscalización",
+      "descripcion": "Propuesta para reformar las fracciones VI y VII del artículo 113 de la Ley Orgánica del Congreso y delimitar funciones de fiscalización.",
+      "rol": "autor",
+      "detalleRol": "Presentó la propuesta; confirmar coautores y estado en el documento oficial.",
+      "verificado": false,
+      "fuentes": ["http://congresomich.gob.mx/file/Iniciativa-Fiscalizaci%C3%B3n-Marco-Polo.pdf"]
+    }
+  ],
+  "galeria": [
+    { "src": "/placeholder/foto-1.svg", "alt": "Marcador de posición 1", "credito": "Marcador de posición (sin fotografía real)", "autorizada": false, "esMarcador": true },
+    { "src": "/placeholder/foto-2.svg", "alt": "Marcador de posición 2", "credito": "Marcador de posición (sin fotografía real)", "autorizada": false, "esMarcador": true },
+    { "src": "/placeholder/foto-3.svg", "alt": "Marcador de posición 3", "credito": "Marcador de posición (sin fotografía real)", "autorizada": false, "esMarcador": true },
+    { "src": "/placeholder/foto-4.svg", "alt": "Marcador de posición 4", "credito": "Marcador de posición (sin fotografía real)", "autorizada": false, "esMarcador": true }
+  ],
+  "redes": [
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/MarcoPoloAguirreChavez",
+      "verificado": true,
+      "origen": "Código de la quiniela"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/marcopoloaguire/",
+      "verificado": false,
+      "origen": "Código de la quiniela y resultado de búsqueda; el usuario es @marcopoloaguire (una sola r)"
+    }
+  ],
+  "footer": {
+    "nombre": "Marco Polo Aguirre",
+    "responsable": "SARAHI ESQUIVEL DOMINGUEZ",
+    "fuenteDePago": "Recursos privados (por confirmar)",
+    "fuenteDePagoConfirmada": false,
+    "avisoLegal": "En proceso",
+    "ultimaActualizacion": "2026-11-28"
+  }
+}

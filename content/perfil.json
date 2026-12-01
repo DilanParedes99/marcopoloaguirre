@@ -1,0 +1,19 @@
+{
+  "nombre": "Marco Polo",
+  "apellidos": "Aguirre Chávez",
+  "cargo": "Diputado local · Distrito 10, Morelia",
+  "foto": {
+    "archivo": "image.png",
+    "alt": "Hombre de camisa blanca sonríe y saluda de mano a una mujer durante un encuentro con vecinos",
+    "credito": "PENDIENTE",
+    "autorizacion": {
+      "otorgadaPor": "PENDIENTE",
+      "fecha": "PENDIENTE",
+      "referencia": "PENDIENTE"
+    }
+  },
+  "verificado": true,
+  "fuentes": [
+    "https://www.quadratin.com.mx/politicas/va-marco-polo-aguirre-por-la-coordinacion-de-morena-en-morelia/"
+  ]
+}

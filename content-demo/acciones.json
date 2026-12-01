@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "fecha": "2026-10-14",
+      "titulo": "Iniciativa de ejemplo para ampliar el horario de bibliotecas públicas",
+      "descripcion": "Propuesta de prueba que plantea abrir las bibliotecas municipales hasta las 21:00 entre semana y los sábados por la mañana.",
+      "rol": "autor",
+      "fuente": {
+        "nombre": "Gaceta de ejemplo, núm. 112",
+        "url": "https://example.com/gaceta/112"
+      },
+      "verificado": true
+    },
+    {
+      "fecha": "2026-08-27",
+      "titulo": "Reforma de ejemplo a la ley estatal de transparencia para publicar en formatos abiertos los contratos de obra pública",
+      "descripcion": "Texto de prueba con un título deliberadamente largo para revisar cómo se acomoda en una, dos y tres columnas.",
+      "rol": "coautor",
+      "fuente": {
+        "nombre": "Diario de debates de ejemplo, sesión 48",
+        "url": "https://example.com/debates/48"
+      },
+      "verificado": true
+    },
+    {
+      "fecha": "2026-05-06",
+      "titulo": "Presupuesto de ejemplo 2026",
+      "descripcion": "Votación de prueba del paquete económico estatal.",
+      "rol": "voto",
+      "rolDetalle": "a favor",
+      "fuente": {
+        "nombre": "Acta de votación de ejemplo",
+        "url": "https://example.com/votaciones/2026-05-06"
+      },
+      "verificado": true
+    },
+    {
+      "fecha": "2026-02-19",
+      "titulo": "Foro de ejemplo sobre movilidad en el oriente de Morelia",
+      "descripcion": "Actividad de prueba con vecinos, especialistas y autoridades municipales para recoger propuestas de transporte.",
+      "rol": "otro",
+      "rolDetalle": "organizador",
+      "fuente": {
+        "nombre": "Comunicado de ejemplo",
+        "url": "https://example.com/comunicados/19"
+      },
+      "verificado": true
+    }
+  ]
+}

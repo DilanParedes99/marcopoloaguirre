@@ -1,0 +1,10 @@
+{
+  "responsable": "Nombre de prueba",
+  "fuentePago": "Fuente de pago de prueba",
+  "avisoLegal": "Aviso legal de prueba. Este sitio muestra datos inventados para revisar el diseño; no es información real.",
+  "aprobacion": {
+    "aprobadoPor": "Aprobador de prueba",
+    "fecha": "2026-11-29",
+    "contenidoHash": "PENDIENTE"
+  }
+}

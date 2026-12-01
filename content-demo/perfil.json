@@ -1,0 +1,16 @@
+{
+  "nombre": "Marco Polo",
+  "apellidos": "Aguirre Chávez",
+  "cargo": "Diputado local · Distrito 10, Morelia",
+  "foto": {
+    "archivo": "portada.jpg",
+    "alt": "Retrato de prueba: persona de frente, de medio cuerpo, sobre fondo claro",
+    "credito": "Fotografía de prueba",
+    "autorizacion": {
+      "otorgadaPor": "Autorización de prueba",
+      "fecha": "2026-11-01",
+      "referencia": "Documento de prueba DEMO-001"
+    }
+  },
+  "verificado": true
+}

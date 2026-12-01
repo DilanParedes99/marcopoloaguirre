@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-guinda: #820d17;
+  --color-blanco: #ffffff;
+  --color-azul: #031d2d;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Superficies. Cada sección declara su fondo y de ahí salen el color del texto,
+ * del foco y de la selección. Nunca guinda sobre azul ni azul sobre guinda.
+ */
+.sup-blanco {
+  --sup-fondo: var(--color-blanco);
+  --sup-texto: var(--color-azul);
+  --sup-foco: var(--color-azul);
+  --sup-sel-fondo: var(--color-guinda);
+  --sup-sel-texto: var(--color-blanco);
+}
+.sup-guinda {
+  --sup-fondo: var(--color-guinda);
+  --sup-texto: var(--color-blanco);
+  --sup-foco: var(--color-blanco);
+  --sup-sel-fondo: var(--color-blanco);
+  --sup-sel-texto: var(--color-guinda);
+}
+.sup-azul {
+  --sup-fondo: var(--color-azul);
+  --sup-texto: var(--color-blanco);
+  --sup-foco: var(--color-blanco);
+  --sup-sel-fondo: var(--color-blanco);
+  --sup-sel-texto: var(--color-azul);
+}
+.sup-blanco,
+.sup-guinda,
+.sup-azul {
+  background-color: var(--sup-fondo);
+  color: var(--sup-texto);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-color: var(--color-guinda) var(--color-blanco);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-blanco);
+    color: var(--color-azul);
+  }
+
+  ::selection {
+    background: var(--sup-sel-fondo, var(--color-guinda));
+    color: var(--sup-sel-texto, var(--color-blanco));
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sup-foco, var(--color-azul));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 1rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

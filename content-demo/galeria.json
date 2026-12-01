@@ -1,0 +1,84 @@
+{
+  "fotos": [
+    {
+      "archivo": "galeria-1.jpg",
+      "alt": "Foto de prueba: reunión con vecinos en una plaza",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-2.jpg",
+      "alt": "Foto de prueba: sesión en el pleno del Congreso",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-3.jpg",
+      "alt": "Foto de prueba: recorrido por una calle de la colonia",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-4.jpg",
+      "alt": "Foto de prueba: entrega de documentos en una oficina",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-5.jpg",
+      "alt": "Foto de prueba: foro con público sentado",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-6.jpg",
+      "alt": "Foto de prueba: visita a una biblioteca pública",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-7.jpg",
+      "alt": "Foto de prueba: conversación con comerciantes",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    },
+    {
+      "archivo": "galeria-8.jpg",
+      "alt": "Foto de prueba: conferencia de prensa",
+      "credito": "Fotografía de prueba",
+      "autorizacion": {
+        "otorgadaPor": "Autorización de prueba",
+        "fecha": "2026-11-01",
+        "referencia": "Documento de prueba DEMO-001"
+      }
+    }
+  ]
+}
