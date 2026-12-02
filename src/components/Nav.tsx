@@ -12,8 +12,9 @@ export function Nav() {
   return (
     <nav aria-label="Secciones" className="sup-blanco">
       <Contenedor className="flex min-h-14 items-center justify-between gap-4 md:min-h-20">
-        <a href="#inicio" className="-ml-1 flex min-h-11 items-center px-1 text-[22px] font-black text-guinda md:text-[28px]" aria-label="Marco Polo Aguirre, inicio">
-          MPA
+        <a href="#inicio" className="-ml-1 flex min-h-11 items-center px-1 text-[22px] font-black text-guinda md:text-[28px]">
+          {/* El nombre accesible empieza con el texto visible (WCAG 2.5.3): «MPA, Marco Polo Aguirre: inicio». */}
+          MPA<span className="sr-only">, Marco Polo Aguirre: inicio</span>
         </a>
         <ul className="-mr-1.5 flex items-center gap-1 text-xs font-semibold md:gap-6 md:text-[15px] lg:gap-8">
           {ENLACES.map((e) => (

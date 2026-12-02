@@ -28,6 +28,10 @@ npm ci
 | `npm run content:check` | Valida `content/` sin construir |
 | `npm run content:hash` | Huella del contenido para registrar la aprobación legal |
 | `npm test` | Pruebas de validación de contenido |
+| `npm run test:e2e` | Pruebas de navegador (Playwright) sobre el build con datos de prueba |
+| `npm run lighthouse` | Lighthouse móvil sobre la vista previa del contenido real (meta: 90+) |
+| `npm run capturas` | Capturas de entrega a 390, 768 y 1440 px en `docs/capturas/` |
+| `npm run diagnostico` | Revisa por qué una foto no se ve |
 | `npm run typecheck` | TypeScript estricto |
 
 ## Contenido
@@ -95,6 +99,21 @@ fundido de 250 ms del visor. Con «reducir movimiento» solo quedan fundidos.
 | `npm run dev` / `dev:demo` | Vista previa |
 | `CONTENT_MODE=preview` o `production` | El indicado (salvo producción en Vercel) |
 | Cualquier otro caso | Estricto |
+
+## Pruebas de navegador
+
+`npm run test:e2e` construye con los datos de prueba y sirve `out/` con
+`scripts/servir.mjs`, que aplica las mismas cabeceras y compresión que Vercel.
+Comprueba: sin desborde de 320 a 1440 px, WCAG 2.2 AA con axe (también con el
+visor abierto), foco visible sobre blanco, guinda y azul, áreas táctiles de 44 px,
+cabeceras de seguridad, CSP sin `'unsafe-inline'`, sin errores de consola, el visor
+(con y sin JavaScript) y «reducir movimiento».
+
+La primera vez en tu equipo instala el navegador de pruebas:
+
+```bash
+npx playwright install chromium
+```
 
 ## Documentación
 

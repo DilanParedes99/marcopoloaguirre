@@ -131,6 +131,12 @@
     }
   }
 }
+/* Al imprimir no hay scroll: todo debe verse sin animación. */
+@media print {
+  .revelar {
+    animation: none;
+  }
+}
 @keyframes revelar {
   from {
     opacity: 0;
