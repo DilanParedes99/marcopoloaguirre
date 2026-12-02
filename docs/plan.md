@@ -154,4 +154,20 @@ otro caso es estricto.
    99–100 / 100 / 100 / 100 (LCP 1.8 s) con compresión como en Vercel. Se mantiene
    el runtime de Next: con la meta cumplida, quitarlo por postproceso del HTML
    añadiría fragilidad ante actualizaciones de Next.
-5. README y guía de publicación y reversión.
+5. ~~README y guía de publicación y reversión.~~ Hecho (2-dic-2026): README
+   completo, `docs/publicacion.md` (Vercel + Cloudflare, verificación, rollback,
+   despublicación), plantilla de captura actualizada y 404 en español.
+
+## Estado al 2-dic-2026
+
+- Publicado en `https://www.marcopoloaguirre.com` (Vercel, proyecto
+  `marcopoloaguirre`; DNS en Cloudflare, modo «DNS only»).
+- El dominio era el del proyecto de la quiniela en Vercel; se movió al proyecto
+  nuevo por decisión del responsable. Esto contradice la regla del brief «sin
+  relación de dominio con la quiniela»; queda abierto confirmar si la regla se
+  retira.
+- Aprobación registrada con textos provisionales («MPA:», «SED:»), sin aviso
+  legal en el pie y con fecha 2024-11-30. Corregirlos requiere volver a aprobar.
+- Pendiente fuera del código: revisar y depurar los datos del proyecto de la
+  quiniela antes de borrarlo, retirar sus URL en Search Console, y SPF/DMARC si
+  el dominio no envía correo.

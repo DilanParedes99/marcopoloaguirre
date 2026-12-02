@@ -110,3 +110,22 @@ test("al imprimir, la galería se ve completa (sin animación de aparición)", a
   expect(opacidades.length).toBeGreaterThan(0);
   for (const o of opacidades) expect(o).toBe("1");
 });
+
+test("una ruta inexistente responde 404 en español y lleva a la página principal", async ({ page }) => {
+  const errores = await vigilar(page);
+  const r = await page.goto("/quiniela/resultados/");
+  expect(r?.status()).toBe(404);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await expect(page.locator("h1")).toHaveText(/esta página no existe/i);
+  for (const robots of await page.locator('meta[name="robots"]').all()) {
+    await expect(robots).toHaveAttribute("content", /noindex/);
+  }
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page).toHaveTitle(/^Página no encontrada/);
+  await expect(page.locator('nav a[href="/#biografia"]')).toHaveCount(1);
+  await page.getByRole("link", { name: "Ir a la página principal" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("#biografia")).toBeVisible();
+  // El navegador registra el 404 del propio documento: es el comportamiento esperado.
+  expect(errores.filter((e) => !e.includes("status of 404"))).toEqual([]);
+});

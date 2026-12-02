@@ -1,123 +1,161 @@
 # marcopoloaguirre
 
-Landing biográfica e informativa de Marco Polo Aguirre Chávez. Es una página
-estática (Next.js con `output: "export"`), sin backend, sin analítica y sin cookies.
+Landing biográfica e informativa de Marco Polo Aguirre Chávez, publicada en
+**https://www.marcopoloaguirre.com**.
 
-> README provisional (entregable 1). La guía completa de publicación y
-> reversión llega en el entregable 5. Ver `docs/plan.md`.
+Es una página estática (Next.js con `output: "export"`) servida por Vercel:
+sin backend, base de datos, analítica ni cookies. Sin llamados al voto,
+promesas, encuestas ni formularios.
 
-## Requisitos
+| Para… | Lee |
+|---|---|
+| Publicar, revertir o despublicar | [`docs/publicacion.md`](docs/publicacion.md) |
+| Capturar o actualizar información | [`docs/plantilla-captura.md`](docs/plantilla-captura.md) |
+| Ver qué se decidió y por qué | [`docs/plan.md`](docs/plan.md) |
+| El diseño aprobado (prevalece sobre todo) | [`docs/prompt-landing.md`](docs/prompt-landing.md) |
 
-Node 22.18 o superior para `build`, `content:check` y `content:hash` (usan la ejecución
-nativa de TypeScript). `npm run dev` funciona desde Node 20. Los comandos funcionan en
-Windows, macOS y Linux.
+## Empezar
+
+Requiere **Node 22.18 o superior** (`build` y los scripts de contenido usan la
+ejecución nativa de TypeScript). Funciona en Windows, macOS y Linux.
 
 ```bash
 npm ci
 ```
+```bash
+npm run dev
+```
+
+Abre http://localhost:3000. Mientras `npm run dev` corre, los cambios en
+`content/` (textos o fotos) se ven con solo recargar el navegador.
 
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `npm run dev` | Servidor local con el contenido real (`content/`) en vista previa |
+| `npm run dev` | Servidor local con el contenido real, en vista previa |
 | `npm run dev:demo` | Servidor local con **datos de prueba inventados** (`content-demo/`) |
-| `npm run build` | Build estricto: falla si queda algún `PENDIENTE` o falta la aprobación |
-| `npm run build:preview` | Build de vista previa: acepta pendientes, `noindex` |
-| `npm run build:demo` | Build de vista previa con datos de prueba |
-| `npm run content:check` | Valida `content/` sin construir |
+| `npm run build` | Build de producción. Falla si queda algún `PENDIENTE`, un dato sin verificar o falta la aprobación |
+| `npm run build:preview` | Build de vista previa: acepta pendientes y lleva `noindex` |
+| `npm run build:demo` | Build de vista previa con los datos de prueba |
+| `npm run content:check` | Valida `content/` sin construir (en modo producción) |
 | `npm run content:hash` | Huella del contenido para registrar la aprobación legal |
-| `npm test` | Pruebas de validación de contenido |
-| `npm run test:e2e` | Pruebas de navegador (Playwright) sobre el build con datos de prueba |
+| `npm run diagnostico` | Explica por qué una foto no se ve |
+| `npm test` | Pruebas del contenido, las imágenes y la CSP (Vitest) |
+| `npm run test:e2e` | Pruebas de navegador (Playwright) |
 | `npm run lighthouse` | Lighthouse móvil sobre la vista previa del contenido real (meta: 90+) |
 | `npm run capturas` | Capturas de entrega a 390, 768 y 1440 px en `docs/capturas/` |
-| `npm run diagnostico` | Revisa por qué una foto no se ve |
 | `npm run typecheck` | TypeScript estricto |
 
-## Contenido
-
-Todo el texto vive en `content/*.json` y las fotos en `content/fotos/`. Los
-componentes no contienen datos. El equipo captura la información con
-`docs/plantilla-captura.md`.
-
-- Un dato no confirmado se escribe `PENDIENTE`.
-- Los esquemas (Zod) están en `src/content/schema.ts` y las reglas de producción
-  en `src/content/rules.ts`.
-- Cualquier cambio de texto o foto invalida la aprobación legal hasta registrarla
-  de nuevo (ver la sección 8 de la plantilla).
-
-## Datos de prueba
-
-`content-demo/` contiene datos **inventados** (fuentes en `example.com` y fotos
-grises generadas) para trabajar el diseño sin esperar la información real. Se
-activan con `CONTENT_SOURCE=demo`. La página muestra un aviso de datos de prueba,
-lleva `noindex` y **nunca** puede construirse en modo producción; si alguien lo
-intenta, el build falla. Para revisar el diseño en Vercel, define
-`CONTENT_SOURCE=demo` solo en el entorno *Preview*.
-
-## Fotos
-
-Las originales van en `content/fotos/` (JPG o PNG, idealmente 2000 px o más de lado
-mayor). `scripts/optimize-images.mjs` corre antes de `dev` y `build` y genera en
-`public/fotos/` las variantes AVIF y WebP recortadas a su caja (4:5 la portada, 1:1
-la galería), sin agrandar el original y **sin metadatos EXIF** (las fotos de celular
-pueden traer la ubicación GPS). Los nombres llevan un hash: si cambias una foto,
-cambia la URL.
-
-## Galería
-
-La primera foto de `content/galeria.json` va **destacada** (3:2) con su fecha y pie al
-lado; el resto, en cuadrícula. Cada foto puede llevar `pie` (qué ocurre y dónde) y
-`fecha`, ambos opcionales, y la galería una `descripcion` de introducción.
-
-Al tocar una foto se abre un visor a pantalla completa con la imagen sin recortar
-(hasta 2400 px). Usa la API nativa de *popover*: abre, cierra y responde a Esc sin
-JavaScript. `public/visor.js` (mejora progresiva, ~1 KB) añade Anterior/Siguiente
-sin apilar visores, flechas ← →, foco en «Cerrar» y bloqueo del scroll del fondo.
-
-Animaciones (CSS, curvas de la guía de Emil Kowalski): zoom de 1.03 al pasar el ratón
-(solo con puntero), aparición suave al hacer scroll donde el navegador lo soporta, y
-fundido de 250 ms del visor. Con «reducir movimiento» solo quedan fundidos.
-
-## Seguridad y SEO
-
-- `scripts/csp.mjs` corre después de `next build` y escribe en cada página una
-  Content-Security-Policy con el hash de cada script en línea de Next (sin
-  `'unsafe-inline'`). `npm run dev` no la aplica; pruébala con un build.
-- `vercel.json` añade las cabeceras que no caben en `<meta>`: `frame-ancestors`,
-  HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y COOP/CORP.
-- Metadatos, Open Graph (imagen 1200×630 generada con la marca), ícono, `robots.txt`,
-  `sitemap.xml` y datos estructurados `Person`. En vista previa: `noindex`,
-  `robots.txt` bloquea todo, sin URL canónica ni sitemap.
-
-## Modo de validación
-
-| Entorno | Modo |
-|---|---|
-| Vercel, producción (`VERCEL_ENV=production`) | Estricto, siempre |
-| Vercel, preview | Vista previa |
-| `npm run dev` / `dev:demo` | Vista previa |
-| `CONTENT_MODE=preview` o `production` | El indicado (salvo producción en Vercel) |
-| Cualquier otro caso | Estricto |
-
-## Pruebas de navegador
-
-`npm run test:e2e` construye con los datos de prueba y sirve `out/` con
-`scripts/servir.mjs`, que aplica las mismas cabeceras y compresión que Vercel.
-Comprueba: sin desborde de 320 a 1440 px, WCAG 2.2 AA con axe (también con el
-visor abierto), foco visible sobre blanco, guinda y azul, áreas táctiles de 44 px,
-cabeceras de seguridad, CSP sin `'unsafe-inline'`, sin errores de consola, el visor
-(con y sin JavaScript) y «reducir movimiento».
-
-La primera vez en tu equipo instala el navegador de pruebas:
+La primera vez que corras las pruebas de navegador, instala su navegador:
 
 ```bash
 npx playwright install chromium
 ```
 
-## Documentación
+## Estructura
 
-- `docs/prompt-landing.md`: diseño aprobado (prevalece sobre todo lo demás)
-- `docs/plan.md`: plan, decisiones, riesgos
-- `docs/diseno/`: maquetas de referencia
-- `docs/skills-terceros.md`: skills de Claude Code instaladas y cómo revertirlas
+```
+content/              Contenido real: un JSON por sección + fotos/
+content-demo/         Datos inventados para trabajar el diseño (nunca van a producción)
+src/content/          Esquemas Zod, carga, reglas de producción, hash, imágenes
+src/components/       Una sección por componente; no contienen datos
+src/app/              Página, 404, metadatos, Open Graph, íconos, robots, sitemap
+public/visor.js       Mejora progresiva del visor de la galería (~1 KB)
+scripts/              dev, optimizador de fotos, CSP, servidor local, Lighthouse, diagnóstico
+tests/content/        Pruebas del esquema y del candado de producción
+tests/build/          Pruebas de la CSP y del optimizador de imágenes
+tests/e2e/            Pruebas de navegador
+vercel.json           Cabeceras de seguridad y caché
+docs/                 Plan, guías, plantilla, maquetas, capturas
+```
+
+## Cómo funciona
+
+### Contenido y aprobación legal
+
+- **Dónde va:** todo el texto vive en `content/*.json` y lo validan los esquemas
+  de `src/content/schema.ts`. Un dato no confirmado se escribe `PENDIENTE`.
+- **Verificación:** cada cargo, acción y red social lleva `verificado` y sus
+  `fuentes`. En vista previa, lo no verificado aparece con la etiqueta
+  «Por verificar».
+- **Candado de producción:** el build de producción falla si queda un
+  `PENDIENTE`, un `verificado: false` o si la aprobación (`legal.aprobacion`) no
+  corresponde al contenido actual. La aprobación guarda una huella (`contenidoHash`)
+  de todos los textos y fotos: cualquier cambio obliga a aprobar de nuevo.
+  Ver [`docs/publicacion.md`](docs/publicacion.md#cambiar-contenido-y-publicarlo).
+- **Restricciones de campos:** `sitio.url` solo acepta la dirección raíz de la
+  landing (nunca una red social). Las fuentes aceptan `http` porque varios
+  sitios oficiales no tienen `https`.
+
+| Entorno | Modo |
+|---|---|
+| Vercel, producción | Estricto, siempre (aunque se configure otra cosa) |
+| Vercel, vista previa · `npm run dev` | Vista previa |
+| Cualquier otro caso | Estricto |
+
+### Fotos
+
+- **Dónde van:** las originales van en `content/fotos/`, idealmente de 2000 px
+  o más. En el JSON se escribe solo el nombre del archivo, en minúsculas.
+- **Qué hace `scripts/optimize-images.mjs`:** genera variantes AVIF y WebP
+  recortadas a su caja: 4:5 la portada, 3:2 la primera de la galería, 1:1 el
+  resto y sin recorte para el visor. Nunca agranda el original y **borra los
+  metadatos EXIF**, que en fotos de celular incluyen la ubicación GPS.
+- **Caché:** los nombres generados llevan un hash, así que se cachean para siempre.
+
+### Galería y animaciones
+
+- **Composición:** la primera foto va destacada con su `fecha` y `pie`; el resto
+  va en cuadrícula.
+- **Visor:** al tocar una foto se abre un visor a pantalla completa con el
+  *popover* nativo del navegador, que funciona sin JavaScript. `public/visor.js`
+  añade Anterior/Siguiente, las flechas ← →, el foco en «Cerrar» y el bloqueo
+  del scroll del fondo.
+- **Animaciones (solo CSS):** zoom de 1.03 al pasar el ratón, aparición suave al
+  hacer scroll y fundido de 250 ms del visor. Con «reducir movimiento» solo
+  quedan fundidos, y al imprimir no hay animación.
+
+### Seguridad y SEO
+
+- **CSP por página:** `scripts/csp.mjs` escribe en cada página una
+  Content-Security-Policy con el hash de cada script en línea de Next, sin
+  `'unsafe-inline'`.
+- **Cabeceras:** `vercel.json` añade HSTS, `frame-ancestors`, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy` y COOP/CORP.
+- **Metadatos:** Open Graph con imagen de 1200×630, ícono, `robots.txt`,
+  `sitemap.xml`, datos estructurados `Person` y una 404 en español.
+- **Vista previa:** `noindex`, sin URL canónica y `robots.txt` lo bloquea todo.
+
+### Calidad
+
+- **CI:** en cada push, GitHub Actions corre el typecheck, las pruebas, el build
+  de vista previa, las pruebas de navegador y Lighthouse.
+- **Pruebas de navegador:** se hacen sobre `out/`, servido por
+  `scripts/servir.mjs` con las mismas cabeceras y compresión que Vercel.
+  Comprueban:
+  - sin desborde de 320 a 1440 px;
+  - WCAG 2.2 AA con axe (también con el visor abierto y en la 404);
+  - foco visible sobre blanco, guinda y azul;
+  - áreas táctiles de 44 px;
+  - cabeceras, CSP y consola sin errores;
+  - el visor con y sin JavaScript;
+  - «reducir movimiento» e impresión.
+- **Lighthouse móvil (1-dic-2026):** 99–100 en rendimiento y 100 en
+  accesibilidad, buenas prácticas y SEO.
+
+## Problemas frecuentes
+
+| Síntoma | Qué hacer |
+|---|---|
+| Una foto no se ve en local | `npm run diagnostico` |
+| Error 500 «Foto sin procesar» en local | Detén `npm run dev` (Ctrl+C) y vuelve a ejecutarlo |
+| El build de Vercel falla por `contenidoHash` | `git pull` y vuelve a aprobar (ver [publicación](docs/publicacion.md#problemas-conocidos-y-su-causa)) |
+| Aparece `AGENTS.md` como cambio | Lo genera `next dev`; se versiona tal cual |
+
+## Herramientas de diseño
+
+El repositorio incluye skills de Claude Code (Impeccable para diseño y
+auditoría, y una selección de las de Emil Kowalski para animación), con los
+hooks del detector de Impeccable activos. Origen, versiones y cómo quitarlos:
+[`docs/skills-terceros.md`](docs/skills-terceros.md).

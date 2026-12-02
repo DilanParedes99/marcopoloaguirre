@@ -16,6 +16,13 @@ for (const ancho of [390, 1440]) {
   });
 }
 
+test("WCAG 2.2 AA en la página 404", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/no-existe/");
+  const r = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
+  expect(resumen(r.violations)).toEqual([]);
+});
+
 test("WCAG 2.2 AA con el visor abierto", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await cargar(page);
