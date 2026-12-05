@@ -29,7 +29,7 @@ export function Acciones({ items, revision }: { items: Contenido["acciones"]["it
     <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
       {items.map((a, i) => (
         <li key={i}>
-          <article className="flex h-full flex-col border-t border-white pt-4 lg:pt-5">
+          <article className="flex h-full flex-col border-t border-(--sup-texto) pt-4 lg:pt-5">
             <p className="text-sm font-bold">
               {a.fecha === PENDIENTE ? a.fecha : <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>}
               <PorVerificar visible={revision && !a.verificado} />
