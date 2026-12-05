@@ -10,13 +10,13 @@ const ROL: Record<Exclude<Accion["rol"], typeof PENDIENTE>, string> = {
   otro: "Participación",
 };
 
-function participacion(a: Accion): string {
+export function participacion(a: Accion): string {
   if (a.rol === PENDIENTE) return PENDIENTE;
   if (a.rol === "otro" && a.rolDetalle) return a.rolDetalle.charAt(0).toUpperCase() + a.rolDetalle.slice(1);
   return a.rolDetalle ? `${ROL[a.rol]} ${a.rolDetalle}` : ROL[a.rol];
 }
 
-function Flecha() {
+export function Flecha() {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M5 3h8v8M13 3 3 13" />
@@ -64,5 +64,21 @@ export function Acciones({ items, revision }: { items: Contenido["acciones"]["it
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Enlace a la fuente de una acción (o su nombre, si aún no hay URL). Área táctil de 44 px. */
+export function FuenteEnlace({ fuente }: { fuente: Accion["fuente"] }) {
+  if (fuente.url === PENDIENTE) return <span className="inline-flex min-h-11 items-center">{fuente.nombre}</span>;
+  return (
+    <a
+      href={fuente.url}
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center gap-1.5 underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-150 hover:decoration-2"
+    >
+      {fuente.nombre}
+      <Flecha />
+      <span className="sr-only">(sitio externo)</span>
+    </a>
   );
 }

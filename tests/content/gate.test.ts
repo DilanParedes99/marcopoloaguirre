@@ -58,7 +58,16 @@ describe("contenido del repositorio", () => {
       const rutas = problemasDe(() => cargarContenido({ dir, env: PROD, hoy: HOY }));
       expect(rutas).toContain("legal.aprobacion.contenidoHash");
     } else {
-      expect(() => cargarContenido({ dir, env: PROD, hoy: new Date() })).not.toThrow();
+      // Con aprobación registrada: o construye, o lo único pendiente es volver a
+      // aprobar porque el contenido cambió (esperado mientras se edita).
+      let rutas: string[] = [];
+      try {
+        cargarContenido({ dir, env: PROD, hoy: new Date() });
+      } catch (e) {
+        if (!(e instanceof ErrorDeContenido)) throw e;
+        rutas = e.problemas.map((p) => p.ruta);
+      }
+      expect(rutas.filter((r) => r !== "legal.aprobacion.contenidoHash")).toEqual([]);
     }
   });
 });

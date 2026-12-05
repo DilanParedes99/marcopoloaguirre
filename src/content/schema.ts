@@ -151,6 +151,16 @@ const contarPalabras = (s: string) => s.trim().split(/\s+/).filter(Boolean).leng
 
 export const biografiaSchema = z.strictObject({
   texto: texto.refine((t) => contarPalabras(t) <= 120, "La biografía debe tener 120 palabras o menos"),
+  /** Estudios, del más reciente al más antiguo. Opcional. */
+  formacion: z
+    .array(
+      z.strictObject({
+        grado: textoCorto(120),
+        institucion: textoCorto(160),
+        periodo: textoCorto(20),
+      }),
+    )
+    .optional(),
   ...verificacion,
 });
 

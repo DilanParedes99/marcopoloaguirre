@@ -1,4 +1,16 @@
 {
   "texto": "Texto de prueba. Nació en Morelia y estudió Derecho en una universidad pública del estado. Ha trabajado en temas de movilidad urbana, transparencia y atención a colonias del oriente de la ciudad. Antes de llegar al Congreso local coordinó programas comunitarios y fue servidor público municipal durante varios años.",
-  "verificado": true
+  "verificado": true,
+  "formacion": [
+    {
+      "grado": "Maestría de ejemplo",
+      "institucion": "Universidad de ejemplo",
+      "periodo": "2010–2012"
+    },
+    {
+      "grado": "Licenciatura de ejemplo",
+      "institucion": "Universidad pública de ejemplo",
+      "periodo": "2002–2007"
+    }
+  ]
 }

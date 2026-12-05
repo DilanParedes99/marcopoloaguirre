@@ -1,5 +1,17 @@
 {
   "texto": "Marco Polo Aguirre Chávez (Uruapan, Michoacán, 1979) es licenciado en Derecho por la Universidad Michoacana de San Nicolás de Hidalgo, con maestría en Derecho Fiscal por la Universidad de Guanajuato. Ha sido diputado local y federal. Actualmente es diputado local por el Distrito 10 de Morelia.",
+  "formacion": [
+    {
+      "grado": "Maestría en Derecho Fiscal",
+      "institucion": "Universidad de Guanajuato",
+      "periodo": "2007–2009"
+    },
+    {
+      "grado": "Licenciatura en Derecho",
+      "institucion": "Universidad Michoacana de San Nicolás de Hidalgo",
+      "periodo": "1999–2004"
+    }
+  ],
   "verificado": true,
   "fuentes": [
     "https://es.wikipedia.org/wiki/Marco_Polo_Aguirre_Ch%C3%A1vez",

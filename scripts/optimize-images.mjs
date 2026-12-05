@@ -32,8 +32,10 @@ export function fotosDelContenido(dirContenido) {
   const lista = [{ archivo: leer("perfil.json").foto.archivo, perfil: "portada" }];
   // La primera foto de la galería va destacada (3:2); el resto, en cuadrícula (1:1).
   // Todas se pueden ampliar en el visor, sin recorte ("detalle").
+  // Todas tienen además el recorte cuadrado, para composiciones que las muestran iguales.
   leer("galeria.json").fotos.forEach((f, i) => {
-    lista.push({ archivo: f.archivo, perfil: i === 0 ? "destacada" : "galeria" });
+    if (i === 0) lista.push({ archivo: f.archivo, perfil: "destacada" });
+    lista.push({ archivo: f.archivo, perfil: "galeria" });
     lista.push({ archivo: f.archivo, perfil: "detalle" });
   });
   return lista.filter((f) => f.archivo !== PENDIENTE);

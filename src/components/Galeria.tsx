@@ -50,16 +50,16 @@ function Pie({ foto, destacado = false }: { foto: FotoGaleria; destacado?: boole
   return (
     <>
       {foto.fecha && foto.fecha !== PENDIENTE && (
-        <p className={destacado ? "text-sm font-bold" : "text-xs font-bold"}>
+        <p className="text-sm font-bold tabular-nums">
           <time dateTime={foto.fecha}>{fechaLarga(foto.fecha)}</time>
         </p>
       )}
       {foto.pie && (
-        <p className={destacado ? "mt-2 text-xl leading-snug font-bold lg:text-2xl lg:leading-tight" : "mt-1 text-sm leading-snug font-semibold"}>
+        <p className={destacado ? "mt-2 text-xl leading-snug font-bold lg:text-2xl lg:leading-tight" : "mt-1 text-base leading-snug font-semibold"}>
           {foto.pie}
         </p>
       )}
-      <p className={`${destacado ? "mt-3" : "mt-1"} text-xs`}>Foto: {foto.credito}</p>
+      <p className={`${destacado ? "mt-3" : "mt-1"} text-[13px]`}>Foto: {foto.credito}</p>
     </>
   );
 }
@@ -104,7 +104,14 @@ function Visor({ foto, id, anterior, siguiente, posicion, total }: PropsVisor) {
   );
 }
 
-export function Galeria({ galeria }: { galeria: Contenido["galeria"] }) {
+export type DisposicionGaleria = "destacada" | "columna" | "tira";
+
+/**
+ * - "destacada": la primera en grande con su pie al lado; el resto en cuadrícula.
+ * - "columna": para una columna estrecha (2/3): la primera a todo el ancho, el resto en 3.
+ * - "tira": todas del mismo tamaño en una fila que se desliza (scroll nativo con snap).
+ */
+export function Galeria({ galeria, disposicion = "destacada" }: { galeria: Contenido["galeria"]; disposicion?: DisposicionGaleria }) {
   const [destacada, ...resto] = galeria.fotos;
   if (!destacada) return null;
   // Solo las fotos con archivo tienen visor; Anterior/Siguiente recorren esas, en círculo.
@@ -115,11 +122,78 @@ export function Galeria({ galeria }: { galeria: Contenido["galeria"] }) {
     ? "(min-width: 1280px) 262px, (min-width: 1024px) calc((100vw - 152px) / 4), (min-width: 768px) calc((100vw - 104px) / 3), calc((100vw - 60px) / 2)"
     : "(min-width: 1280px) 357px, (min-width: 768px) calc((100vw - 128px) / 3), calc((100vw - 60px) / 2)";
 
+  const descripcion = galeria.descripcion && (
+    <p className="max-w-[60ch] text-base leading-relaxed md:text-lg">{galeria.descripcion}</p>
+  );
+
+  const visores = conVisor.map(({ f, id }, k) => (
+    <Visor
+      key={id}
+      foto={f}
+      id={id}
+      anterior={conVisor[(k - 1 + conVisor.length) % conVisor.length]!.id}
+      siguiente={conVisor[(k + 1) % conVisor.length]!.id}
+      posicion={k + 1}
+      total={conVisor.length}
+    />
+  ));
+
+  if (disposicion === "tira") {
+    return (
+      <>
+        {descripcion}
+        <ul
+          aria-label="Fotos de la galería; desliza para ver más"
+          className="revelar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:currentColor_transparent] lg:mt-10 lg:gap-6"
+        >
+          {galeria.fotos.map((f, i) => (
+            <li key={i} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]">
+              <figure>
+                <Miniatura foto={f} perfil="galeria" indice={i} sizes="(min-width: 1280px) 357px, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 78vw" />
+                <figcaption className="mt-3">
+                  <Pie foto={f} />
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        {visores}
+      </>
+    );
+  }
+
+  if (disposicion === "columna") {
+    return (
+      <>
+        {descripcion}
+        <figure className="revelar mt-8">
+          <Miniatura foto={destacada} perfil="destacada" indice={0} sizes="(min-width: 1280px) 736px, (min-width: 1024px) calc((100vw - 80px) * 0.66), calc(100vw - 48px)" />
+          <figcaption className="mt-3">
+            <Pie foto={destacada} destacado />
+          </figcaption>
+        </figure>
+        {resto.length > 0 && (
+          <ul className="revelar mt-8 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5">
+            {resto.map((f, i) => (
+              <li key={i}>
+                <figure>
+                  <Miniatura foto={f} perfil="galeria" indice={i + 1} sizes="(min-width: 1280px) 235px, (min-width: 768px) calc((100vw - 104px) / 3 * 0.66), calc((100vw - 60px) / 2)" />
+                  <figcaption className="mt-2">
+                    <Pie foto={f} />
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
+        {visores}
+      </>
+    );
+  }
+
   return (
     <>
-      {galeria.descripcion && (
-        <p className="max-w-[60ch] text-[17px] leading-[1.7] md:text-lg lg:-mt-2">{galeria.descripcion}</p>
-      )}
+      {descripcion}
 
       <figure className="revelar mt-8 grid gap-5 lg:mt-10 lg:grid-cols-3 lg:items-end lg:gap-8">
         <div className="lg:col-span-2">
@@ -150,17 +224,7 @@ export function Galeria({ galeria }: { galeria: Contenido["galeria"] }) {
         </ul>
       )}
 
-      {conVisor.map(({ f, id }, k) => (
-        <Visor
-          key={id}
-          foto={f}
-          id={id}
-          anterior={conVisor[(k - 1 + conVisor.length) % conVisor.length]!.id}
-          siguiente={conVisor[(k + 1) % conVisor.length]!.id}
-          posicion={k + 1}
-          total={conVisor.length}
-        />
-      ))}
+      {visores}
     </>
   );
 }

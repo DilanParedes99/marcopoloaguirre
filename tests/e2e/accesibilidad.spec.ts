@@ -62,7 +62,7 @@ async function anillo(page: Page, selector: string) {
 
 for (const [superficie, selector] of [
   ["blanco (menú)", 'nav a[href="#biografia"]'],
-  ["guinda (fuente de una acción)", "#acciones dd a"],
+  ["guinda (fuente de una acción)", "#acciones a[rel~=noopener]"],
   ["guinda (foto de la galería)", "#galeria button.cursor-zoom-in"],
   ["blanco (redes)", "#redes a"],
 ] as const) {
