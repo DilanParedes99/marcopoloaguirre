@@ -1,5 +1,6 @@
 import type { Accion, Contenido } from "../content/schema.ts";
 import { PENDIENTE } from "../content/schema.ts";
+import { Bloque, Titulo } from "./Bloque.tsx";
 import { fechaLarga } from "./fechas.ts";
 import { PorVerificar } from "./PorVerificar.tsx";
 
@@ -24,46 +25,55 @@ export function Flecha() {
   );
 }
 
+/** La acción más reciente en grande; las demás en una lista al lado. */
 export function Acciones({ items, revision }: { items: Contenido["acciones"]["items"]; revision: boolean }) {
+  const [principal, ...otras] = items;
+  if (!principal) return null;
+  const fecha = (f: string) => (f === PENDIENTE ? f : <time dateTime={f}>{fechaLarga(f)}</time>);
   return (
-    <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
-      {items.map((a, i) => (
-        <li key={i}>
-          <article className="revelar flex h-full flex-col border-t border-(--sup-texto) pt-4 lg:pt-5">
-            <p className="text-sm font-bold">
-              {a.fecha === PENDIENTE ? a.fecha : <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>}
-              <PorVerificar visible={revision && !a.verificado} />
-            </p>
-            <h3 className="mt-3 text-lg leading-snug font-bold lg:text-2xl lg:leading-tight">{a.titulo}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed lg:text-base">{a.descripcion}</p>
-            <dl className="mt-auto pt-5 text-sm">
-              <div className="flex gap-1.5">
-                <dt className="font-semibold">Participación:</dt>
-                <dd>{participacion(a)}</dd>
-              </div>
-              <div className="flex items-start gap-1.5">
-                <dt className="flex min-h-11 items-center font-semibold">Fuente:</dt>
-                <dd>
-                  {a.fuente.url === PENDIENTE ? (
-                    <span className="flex min-h-11 items-center">{a.fuente.nombre}</span>
-                  ) : (
-                    <a
-                      href={a.fuente.url}
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-150 hover:decoration-2"
-                    >
-                      {a.fuente.nombre}
-                      <Flecha />
-                      <span className="sr-only">(sitio externo)</span>
-                    </a>
-                  )}
-                </dd>
-              </div>
-            </dl>
-          </article>
-        </li>
-      ))}
-    </ul>
+    <Bloque id="acciones" superficie="guinda">
+      <Titulo id="acciones" superficie="guinda">
+        Acciones
+      </Titulo>
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+        <article className="revelar lg:col-span-7">
+          <p className="text-sm font-bold tabular-nums">
+            {fecha(principal.fecha)}
+            <PorVerificar visible={revision && !principal.verificado} />
+          </p>
+          <h3 className="mt-3 max-w-[22ch] text-[28px] leading-[1.15] font-bold lg:text-[40px] lg:leading-[1.1]">{principal.titulo}</h3>
+          <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">{principal.descripcion}</p>
+          <p className="mt-5 text-sm">
+            <span className="font-bold">Participación:</span> {participacion(principal)}
+          </p>
+          <p className="text-sm">
+            <span className="font-bold">Fuente: </span>
+            <FuenteEnlace fuente={principal.fuente} />
+          </p>
+        </article>
+        {otras.length > 0 && (
+          <ul className="border-b border-(--sup-texto) lg:col-span-5">
+            {otras.map((a, i) => (
+              <li key={i} className="revelar border-t border-(--sup-texto) py-6">
+                <p className="text-sm font-bold tabular-nums">
+                  {fecha(a.fecha)}
+                  <PorVerificar visible={revision && !a.verificado} />
+                </p>
+                <h3 className="mt-2 text-lg leading-snug font-bold">{a.titulo}</h3>
+                <p className="mt-2 text-base leading-relaxed">{a.descripcion}</p>
+                <p className="mt-2 text-sm">
+                  <span className="font-bold">Participación:</span> {participacion(a)}
+                </p>
+                <p className="text-sm">
+                  <span className="font-bold">Fuente: </span>
+                  <FuenteEnlace fuente={a.fuente} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Bloque>
   );
 }
 

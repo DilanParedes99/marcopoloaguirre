@@ -1,12 +1,13 @@
 import type { Perfil } from "../content/imagenes.ts";
 import type { Contenido, FotoGaleria } from "../content/schema.ts";
 import { PENDIENTE } from "../content/schema.ts";
+import { Bloque, Titulo } from "./Bloque.tsx";
 import { fechaLarga } from "./fechas.ts";
 import { Foto } from "./Foto.tsx";
 
 /*
- * Galería: la primera foto va destacada con su contexto al lado; el resto en
- * cuadrícula. Cada foto se abre en un visor a pantalla completa, sin recorte.
+ * Galería: tira de fotos que se desliza. Cada foto se abre en un visor a
+ * pantalla completa, sin recorte.
  *
  * El visor usa la API nativa de popover: abre, cierra y responde a Esc sin
  * JavaScript. public/visor.js (mejora progresiva) añade la navegación
@@ -46,7 +47,7 @@ function Miniatura({ foto, perfil, indice, sizes }: { foto: FotoGaleria; perfil:
   );
 }
 
-function Pie({ foto, destacado = false }: { foto: FotoGaleria; destacado?: boolean }) {
+function Pie({ foto }: { foto: FotoGaleria }) {
   return (
     <>
       {foto.fecha && foto.fecha !== PENDIENTE && (
@@ -55,11 +56,11 @@ function Pie({ foto, destacado = false }: { foto: FotoGaleria; destacado?: boole
         </p>
       )}
       {foto.pie && (
-        <p className={destacado ? "mt-2 text-xl leading-snug font-bold lg:text-2xl lg:leading-tight" : "mt-1 text-base leading-snug font-semibold"}>
+        <p className="mt-1 text-base leading-snug font-semibold">
           {foto.pie}
         </p>
       )}
-      <p className={`${destacado ? "mt-3" : "mt-1"} text-[13px]`}>Foto: {foto.credito}</p>
+      <p className="mt-1 text-sm">Foto: {foto.credito}</p>
     </>
   );
 }
@@ -104,127 +105,47 @@ function Visor({ foto, id, anterior, siguiente, posicion, total }: PropsVisor) {
   );
 }
 
-export type DisposicionGaleria = "destacada" | "columna" | "tira";
-
 /**
- * - "destacada": la primera en grande con su pie al lado; el resto en cuadrícula.
- * - "columna": para una columna estrecha (2/3): la primera a todo el ancho, el resto en 3.
- * - "tira": todas del mismo tamaño en una fila que se desliza (scroll nativo con snap).
+ * Galería: todas las fotos del mismo tamaño en una tira que se desliza (scroll
+ * nativo con snap; la siguiente foto asoma para invitar a deslizar). Cada foto
+ * abre el visor a pantalla completa.
  */
-export function Galeria({ galeria, disposicion = "destacada" }: { galeria: Contenido["galeria"]; disposicion?: DisposicionGaleria }) {
-  const [destacada, ...resto] = galeria.fotos;
-  if (!destacada) return null;
+export function Galeria({ galeria }: { galeria: Contenido["galeria"] }) {
+  if (galeria.fotos.length === 0) return null;
   // Solo las fotos con archivo tienen visor; Anterior/Siguiente recorren esas, en círculo.
   const conVisor = galeria.fotos.map((f, i) => ({ f, id: idVisor(i) })).filter(({ f }) => f.archivo !== PENDIENTE);
-  // Con 4 o más fotos en la cuadrícula, 4 columnas en escritorio; con menos, 3 (sin huecos).
-  const cuatro = resto.length >= 4;
-  const sizesResto = cuatro
-    ? "(min-width: 1280px) 262px, (min-width: 1024px) calc((100vw - 152px) / 4), (min-width: 768px) calc((100vw - 104px) / 3), calc((100vw - 60px) / 2)"
-    : "(min-width: 1280px) 357px, (min-width: 768px) calc((100vw - 128px) / 3), calc((100vw - 60px) / 2)";
-
-  const descripcion = galeria.descripcion && (
-    <p className="max-w-[60ch] text-base leading-relaxed md:text-lg">{galeria.descripcion}</p>
-  );
-
-  const visores = conVisor.map(({ f, id }, k) => (
-    <Visor
-      key={id}
-      foto={f}
-      id={id}
-      anterior={conVisor[(k - 1 + conVisor.length) % conVisor.length]!.id}
-      siguiente={conVisor[(k + 1) % conVisor.length]!.id}
-      posicion={k + 1}
-      total={conVisor.length}
-    />
-  ));
-
-  if (disposicion === "tira") {
-    return (
-      <>
-        {descripcion}
-        <ul
-          aria-label="Fotos de la galería; desliza para ver más"
-          className="revelar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:currentColor_transparent] lg:mt-10 lg:gap-6"
-        >
-          {galeria.fotos.map((f, i) => (
-            <li key={i} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]">
-              <figure>
-                <Miniatura foto={f} perfil="galeria" indice={i} sizes="(min-width: 1280px) 357px, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 78vw" />
-                <figcaption className="mt-3">
-                  <Pie foto={f} />
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        {visores}
-      </>
-    );
-  }
-
-  if (disposicion === "columna") {
-    return (
-      <>
-        {descripcion}
-        <figure className="revelar mt-8">
-          <Miniatura foto={destacada} perfil="destacada" indice={0} sizes="(min-width: 1280px) 736px, (min-width: 1024px) calc((100vw - 80px) * 0.66), calc(100vw - 48px)" />
-          <figcaption className="mt-3">
-            <Pie foto={destacada} destacado />
-          </figcaption>
-        </figure>
-        {resto.length > 0 && (
-          <ul className="revelar mt-8 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5">
-            {resto.map((f, i) => (
-              <li key={i}>
-                <figure>
-                  <Miniatura foto={f} perfil="galeria" indice={i + 1} sizes="(min-width: 1280px) 235px, (min-width: 768px) calc((100vw - 104px) / 3 * 0.66), calc((100vw - 60px) / 2)" />
-                  <figcaption className="mt-2">
-                    <Pie foto={f} />
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        )}
-        {visores}
-      </>
-    );
-  }
-
   return (
-    <>
-      {descripcion}
-
-      <figure className="revelar mt-8 grid gap-5 lg:mt-10 lg:grid-cols-3 lg:items-end lg:gap-8">
-        <div className="lg:col-span-2">
-          <Miniatura
-            foto={destacada}
-            perfil="destacada"
-            indice={0}
-            sizes="(min-width: 1280px) 736px, (min-width: 1024px) calc((100vw - 80px) * 0.66), calc(100vw - 48px)"
-          />
-        </div>
-        <figcaption className="lg:pb-2">
-          <Pie foto={destacada} destacado />
-        </figcaption>
-      </figure>
-
-      {resto.length > 0 && (
-        <ul className={`revelar mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 lg:mt-12 lg:gap-x-6 ${cuatro ? "lg:grid-cols-4" : ""}`}>
-          {resto.map((f, i) => (
-            <li key={i}>
-              <figure>
-                <Miniatura foto={f} perfil="galeria" indice={i + 1} sizes={sizesResto} />
-                <figcaption className="mt-2">
-                  <Pie foto={f} />
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {visores}
-    </>
+    <Bloque id="galeria" superficie="blanco">
+      <Titulo id="galeria" superficie="blanco">
+        Galería
+      </Titulo>
+      {galeria.descripcion && <p className="mt-6 max-w-[60ch] text-base leading-relaxed md:text-lg lg:mt-8">{galeria.descripcion}</p>}
+      <ul
+        aria-label="Fotos de la galería; desliza para ver más"
+        className="revelar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:currentColor_transparent] lg:mt-10 lg:gap-6"
+      >
+        {galeria.fotos.map((f, i) => (
+          <li key={i} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]">
+            <figure>
+              <Miniatura foto={f} perfil="galeria" indice={i} sizes="(min-width: 1280px) 357px, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 78vw" />
+              <figcaption className="mt-3">
+                <Pie foto={f} />
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {conVisor.map(({ f, id }, k) => (
+        <Visor
+          key={id}
+          foto={f}
+          id={id}
+          anterior={conVisor[(k - 1 + conVisor.length) % conVisor.length]!.id}
+          siguiente={conVisor[(k + 1) % conVisor.length]!.id}
+          posicion={k + 1}
+          total={conVisor.length}
+        />
+      ))}
+    </Bloque>
   );
 }

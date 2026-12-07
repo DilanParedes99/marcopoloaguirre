@@ -15,7 +15,9 @@ for (const ancho of [390, 768, 1440]) {
     await cargar(page);
     // La aparición está ligada al scroll; una captura de página completa no hace
     // scroll, así que se muestra todo en su estado final.
-    await page.addStyleTag({ content: ".revelar { animation: none !important; }" });
+    await page.addStyleTag({ content: ".revelar, .entrada, .entrada-foto img { animation: none !important; }" });
+    // La tira de la galería se desplazó al cargar sus fotos: se muestra desde el inicio.
+    await page.evaluate(() => document.querySelectorAll("ul").forEach((u) => (u.scrollLeft = 0)));
     await page.screenshot({ path: `docs/capturas/${ancho}.jpg`, fullPage: true, type: "jpeg", quality: 80 });
     await ctx.close();
   });

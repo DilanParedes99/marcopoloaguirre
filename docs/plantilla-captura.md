@@ -60,8 +60,8 @@ Frase de introducción bajo el título (máx. 240 caracteres; opcional):
 
 > 
 
-Una fila por foto. **La primera va destacada** en grande: elige la que mejor
-muestre el trabajo con la gente.
+Una fila por foto, en el orden en que deben aparecer en la tira de la galería:
+pon primero las que mejor muestren el trabajo con la gente.
 
 | Archivo | Pie: qué ocurre y dónde (opcional) | Fecha (opcional) | Descripción para quien no ve la imagen | Crédito | Autorizó | Fecha de autorización | Referencia del documento |
 |---|---|---|---|---|---|---|---|

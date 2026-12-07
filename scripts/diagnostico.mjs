@@ -34,10 +34,8 @@ const leer = (n) => JSON.parse(readFileSync(path.join(raiz, fuente, n), "utf8"))
 const pedidas = [];
 try {
   pedidas.push({ archivo: leer("perfil.json").foto.archivo, perfil: "portada" });
-  // Igual que scripts/optimize-images.mjs: la primera de la galería va destacada (3:2),
-  // el resto en cuadrícula (1:1), y todas tienen además la vista ampliada ("detalle").
-  leer("galeria.json").fotos.forEach((f, i) => {
-    if (i === 0) pedidas.push({ archivo: f.archivo, perfil: "destacada" });
+  // Igual que scripts/optimize-images.mjs: recorte cuadrado (1:1) y vista ampliada ("detalle").
+  leer("galeria.json").fotos.forEach((f) => {
     pedidas.push({ archivo: f.archivo, perfil: "galeria" });
     pedidas.push({ archivo: f.archivo, perfil: "detalle" });
   });

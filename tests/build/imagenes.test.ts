@@ -40,8 +40,8 @@ describe("optimizador de imágenes", () => {
     const webp = path.join(salida, path.basename(retrato.variantes.webp[0].src));
     const m = await sharp(webp).metadata();
     expect(m.width! / m.height!).toBeCloseTo(4 / 5, 2);
-    // g.jpg es la primera de la galería: va destacada (3:2) y además sin recorte.
-    expect(manifiesto["g.jpg"].destacada.proporcion).toBe("3 / 2");
+    // g.jpg es de la galería: recorte cuadrado y además sin recorte para el visor.
+    expect(manifiesto["g.jpg"].galeria.proporcion).toBe("1 / 1");
     expect(manifiesto["g.jpg"].detalle.proporcion).toBe("original");
     expect(manifiesto).not.toHaveProperty("PENDIENTE");
     expect(readdirSync(salida).some((f) => f.endsWith(".avif"))).toBe(true);

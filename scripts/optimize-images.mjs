@@ -19,7 +19,6 @@ const RECETA = "v1"; // cambiarla obliga a regenerar todo
 /** proporcion null = sin recorte (respeta la foto original). */
 export const PERFILES = {
   portada: { proporcion: [4, 5], anchos: [400, 800, 1200] },
-  destacada: { proporcion: [3, 2], anchos: [640, 1024, 1600] },
   galeria: { proporcion: [1, 1], anchos: [320, 640, 960] },
   detalle: { proporcion: null, anchos: [960, 1600, 2400] },
 };
@@ -30,11 +29,8 @@ const PENDIENTE = "PENDIENTE";
 export function fotosDelContenido(dirContenido) {
   const leer = (n) => JSON.parse(readFileSync(path.join(dirContenido, n), "utf8"));
   const lista = [{ archivo: leer("perfil.json").foto.archivo, perfil: "portada" }];
-  // La primera foto de la galería va destacada (3:2); el resto, en cuadrícula (1:1).
-  // Todas se pueden ampliar en el visor, sin recorte ("detalle").
-  // Todas tienen además el recorte cuadrado, para composiciones que las muestran iguales.
-  leer("galeria.json").fotos.forEach((f, i) => {
-    if (i === 0) lista.push({ archivo: f.archivo, perfil: "destacada" });
+  // Galería: recorte cuadrado (1:1) para la tira y vista sin recorte para el visor ("detalle").
+  leer("galeria.json").fotos.forEach((f) => {
     lista.push({ archivo: f.archivo, perfil: "galeria" });
     lista.push({ archivo: f.archivo, perfil: "detalle" });
   });

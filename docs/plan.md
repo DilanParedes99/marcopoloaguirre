@@ -171,3 +171,17 @@ otro caso es estricto.
 - Pendiente fuera del código: revisar y depurar los datos del proyecto de la
   quiniela antes de borrarlo, retirar sus URL en Search Console, y SPF/DMARC si
   el dominio no envía correo.
+
+## Rediseño de secciones (5 al 7-dic-2026)
+
+- **Fondos:** de las propuestas A (alternancia guinda/blanco), B (bandas de
+  capítulo) y C (alternancia + galería azul), se eligió **A**.
+- **Composición:** de Editorial, Índice y Destacado, se eligió **Destacado**:
+  biografía como declaración, trayectoria como línea de tiempo, la acción más
+  reciente destacada y la galería en tira deslizable.
+- **Contenido:** la biografía muestra la formación académica (dato verificado del
+  JSON del 28-nov). Cambia el contenido: producción requiere volver a aprobar.
+- **Animaciones:** entrada al cargar en portada y 404, y aparición al hacer
+  scroll; solo CSS, con «reducir movimiento» e impresión cubiertos.
+- **Verificación:** Lighthouse móvil 100/100/100/100 (LCP 1.8 s), 34 pruebas de
+  navegador, detector de Impeccable sin hallazgos.

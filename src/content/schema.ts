@@ -215,7 +215,7 @@ export const accionesSchema = z.strictObject({
 export const galeriaSchema = z.strictObject({
   /** Frase breve bajo el título que da contexto al conjunto de fotos. */
   descripcion: textoCorto(240).optional(),
-  /** La primera foto se muestra destacada. */
+  /** Se muestran en este orden en la tira de la galería. */
   fotos: z.array(fotoGaleriaSchema).min(1, "Captura al menos una foto"),
 });
 

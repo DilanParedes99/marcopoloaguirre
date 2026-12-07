@@ -99,22 +99,43 @@ docs/                 Plan, guías, plantilla, maquetas, capturas
 - **Dónde van:** las originales van en `content/fotos/`, idealmente de 2000 px
   o más. En el JSON se escribe solo el nombre del archivo, en minúsculas.
 - **Qué hace `scripts/optimize-images.mjs`:** genera variantes AVIF y WebP
-  recortadas a su caja: 4:5 la portada, 3:2 la primera de la galería, 1:1 el
-  resto y sin recorte para el visor. Nunca agranda el original y **borra los
+  recortadas a su caja: 4:5 la portada, 1:1 la galería y sin recorte para el
+  visor. Nunca agranda el original y **borra los
   metadatos EXIF**, que en fotos de celular incluyen la ubicación GPS.
 - **Caché:** los nombres generados llevan un hash, así que se cachean para siempre.
 
+### Diseño de las secciones
+
+Diseño «Destacado» (elegido el 7-dic-2026), con fondos que alternan guinda y
+blanco para distinguir cada sección:
+
+| Sección | Fondo | Composición |
+|---|---|---|
+| Biografía | guinda | La primera oración en grande; el resto y la formación debajo |
+| Trayectoria | blanco | Línea de tiempo, de la más antigua a la actual (punto relleno) |
+| Acciones | guinda | La más reciente en grande; las demás en una lista al lado |
+| Galería | blanco | Tira de fotos que se desliza, cada una con su pie |
+
 ### Galería y animaciones
 
-- **Composición:** la primera foto va destacada con su `fecha` y `pie`; el resto
-  va en cuadrícula.
+- **Composición:** todas las fotos en una tira deslizable (en el orden de
+  `galeria.json`), con su `fecha` y `pie`. La siguiente foto asoma para
+  invitar a deslizar.
 - **Visor:** al tocar una foto se abre un visor a pantalla completa con el
   *popover* nativo del navegador, que funciona sin JavaScript. `public/visor.js`
   añade Anterior/Siguiente, las flechas ← →, el foco en «Cerrar» y el bloqueo
   del scroll del fondo.
-- **Animaciones (solo CSS):** zoom de 1.03 al pasar el ratón, aparición suave al
-  hacer scroll y fundido de 250 ms del visor. Con «reducir movimiento» solo
-  quedan fundidos, y al imprimir no hay animación.
+- **Animaciones (solo CSS, con la guía de Emil Kowalski):**
+  - al cargar, el nombre, los apellidos y el cargo suben y aparecen escalonados
+    (600 ms); la foto de portada se asienta de 104 % a 100 % sin partir de
+    transparente, para no retrasar la carga;
+  - al hacer scroll, los títulos, las filas de trayectoria y acciones, la
+    biografía y la galería aparecen al entrar en pantalla (donde el navegador
+    lo soporta; en el resto simplemente se ven);
+  - zoom de 1.03 al pasar el ratón por una foto y fundido de 250 ms del visor;
+  - la 404 entra escalonada igual que la portada.
+
+  Con «reducir movimiento» solo quedan fundidos, y al imprimir no hay animación.
 
 ### Seguridad y SEO
 

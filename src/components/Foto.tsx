@@ -16,7 +16,6 @@ type Props = {
 /** Caja con proporción fija: reserva el espacio antes de cargar (sin CLS). "detalle" no recorta. */
 const CAJA: Record<Perfil, string> = {
   portada: "aspect-[4/5] overflow-hidden rounded-lg",
-  destacada: "aspect-[3/2] overflow-hidden rounded-lg",
   galeria: "aspect-square overflow-hidden rounded-lg",
   detalle: "",
 };
