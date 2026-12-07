@@ -131,9 +131,52 @@
     }
   }
 }
+/*
+ * Entrada al cargar (una vez por visita): texto que sube 14 px mientras aparece,
+ * escalonado de forma no uniforme. La foto no parte de transparente (el
+ * navegador la pinta desde el primer cuadro y no se retrasa el LCP): solo se
+ * asienta de 104 % a 100 %.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .entrada {
+    animation: entrada 600ms var(--ease-out) both;
+  }
+  .entrada-foto img {
+    animation: asentar 1000ms var(--ease-out) both;
+  }
+}
+/* «Reducir movimiento»: solo un fundido breve, sin desplazamiento. */
+@media (prefers-reduced-motion: reduce) {
+  .entrada {
+    animation: revelar-suave 300ms var(--ease-out) both;
+  }
+}
+.entrada-2 {
+  animation-delay: 70ms;
+}
+.entrada-3 {
+  animation-delay: 150ms;
+}
+.entrada-4 {
+  animation-delay: 220ms;
+}
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes asentar {
+  from {
+    transform: scale(1.04);
+  }
+}
+
 /* Al imprimir no hay scroll: todo debe verse sin animación. */
 @media print {
-  .revelar {
+  .revelar,
+  .entrada,
+  .entrada-foto img {
     animation: none;
   }
 }

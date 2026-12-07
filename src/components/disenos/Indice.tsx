@@ -38,7 +38,7 @@ function Indice({ id, superficie, titulo, children }: { id: string; superficie: 
 export function Biografia({ c }: P) {
   return (
     <Indice id="biografia" superficie="guinda" titulo="Biografía">
-      <p className="max-w-[46ch] text-xl leading-[1.6] lg:text-[22px]">{c.biografia.texto}</p>
+      <p className="revelar max-w-[46ch] text-xl leading-[1.6] lg:text-[22px]">{c.biografia.texto}</p>
       {c.biografia.formacion && (
         <div className="mt-12">
           <h3 className="text-sm font-bold">Formación</h3>
@@ -56,7 +56,7 @@ export function Trayectoria({ c, revision }: P) {
     <Indice id="trayectoria" superficie="blanco" titulo="Trayectoria">
       <ol className="border-b border-(--sup-texto)">
         {c.trayectoria.items.map((t, i) => (
-          <li key={i} className="grid gap-1 border-t border-(--sup-texto) py-5 md:grid-cols-[9rem_1fr] md:gap-6">
+          <li key={i} className="revelar grid gap-1 border-t border-(--sup-texto) py-5 md:grid-cols-[9rem_1fr] md:gap-6">
             <p className="text-base font-bold text-guinda tabular-nums">
               {periodo(t)}
               <PorVerificar visible={revision && !t.verificado} />
@@ -78,7 +78,7 @@ export function Acciones({ c, revision }: P) {
     <Indice id="acciones" superficie="guinda" titulo="Acciones">
       <ul className="border-b border-(--sup-texto)">
         {c.acciones.items.map((a, i) => (
-          <li key={i} className="border-t border-(--sup-texto) py-7">
+          <li key={i} className="revelar border-t border-(--sup-texto) py-7">
             <p className="text-sm font-bold tabular-nums">
               {a.fecha === PENDIENTE ? a.fecha : <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>}
               <PorVerificar visible={revision && !a.verificado} />

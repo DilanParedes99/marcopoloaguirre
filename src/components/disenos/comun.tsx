@@ -27,7 +27,7 @@ export function Bloque({ id, superficie, children, className = "" }: { id: strin
 export function Titulo({ id, children, superficie, lateral = false }: { id: string; children: ReactNode; superficie: Superficie; lateral?: boolean }) {
   const tamano = lateral ? "text-[32px] leading-none font-black uppercase xl:text-[40px]" : TITULO_SECCION;
   return (
-    <h2 id={`t-${id}`} className={`${tamano} ${superficie === "blanco" ? "text-guinda" : ""}`}>
+    <h2 id={`t-${id}`} className={`revelar ${tamano} ${superficie === "blanco" ? "text-guinda" : ""}`}>
       {children}
     </h2>
   );
@@ -40,7 +40,7 @@ export function Formacion({ formacion, columnas = 2 }: { formacion: NonNullable<
   return (
     <ul className={`grid gap-6 ${columnas === 2 ? "md:grid-cols-2 md:gap-8" : ""}`}>
       {formacion.map((f) => (
-        <li key={f.grado}>
+        <li key={f.grado} className="revelar">
           <p className="text-sm font-bold tabular-nums">{f.periodo}</p>
           <p className="mt-1 text-lg leading-snug font-bold">{f.grado}</p>
           <p className="mt-1 text-base">{f.institucion}</p>

@@ -24,13 +24,13 @@ export default function NoEncontrada() {
         <Nav base="/" />
         <main id="contenido" className="sup-blanco flex flex-1 items-center">
           <Contenedor className="flex flex-col gap-6 py-16 lg:py-24">
-            <h1 className="max-w-[14ch] text-[clamp(2.25rem,9vw,4.5rem)] leading-[0.95] font-black text-guinda uppercase">
+            <h1 className="entrada max-w-[14ch] text-[clamp(2.25rem,9vw,4.5rem)] leading-[0.95] font-black text-guinda uppercase">
               Esta página no existe
             </h1>
-            <p className="max-w-[48ch] text-base leading-relaxed md:text-lg">
+            <p className="entrada entrada-3 max-w-[48ch] text-base leading-relaxed md:text-lg">
               Es posible que el enlace sea antiguo o tenga un error. Toda la información está en la página principal.
             </p>
-            <p>
+            <p className="entrada entrada-4">
               <a
                 href="/"
                 className="inline-flex min-h-12 items-center rounded-lg border-2 border-azul px-5 text-sm font-semibold transition-colors duration-150 hover:bg-azul hover:text-white md:text-[15px]"

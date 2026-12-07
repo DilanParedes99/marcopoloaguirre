@@ -26,7 +26,7 @@ export function Biografia({ c }: P) {
   return (
     <Bloque id="biografia" superficie="guinda">
       <Titulo id="biografia" superficie="guinda">Biografía</Titulo>
-      <p className="mt-10 max-w-[32ch] text-2xl leading-[1.3] font-semibold md:text-[32px] lg:mt-14 lg:text-[38px] lg:leading-[1.2]">
+      <p className="revelar mt-10 max-w-[32ch] text-2xl leading-[1.3] font-semibold md:text-[32px] lg:mt-14 lg:text-[38px] lg:leading-[1.2]">
         {primera}
       </p>
       {(resto || c.biografia.formacion) && (
@@ -56,7 +56,7 @@ export function Trayectoria({ c, revision }: P) {
           return (
             <li
               key={i}
-              className="relative border-l-2 border-guinda pl-7 lg:border-t-2 lg:border-l-0 lg:pt-8 lg:pl-0"
+              className="revelar relative border-l-2 border-guinda pl-7 lg:border-t-2 lg:border-l-0 lg:pt-8 lg:pl-0"
             >
               <span
                 aria-hidden="true"
@@ -85,7 +85,7 @@ export function Acciones({ c, revision }: P) {
     <Bloque id="acciones" superficie="guinda">
       <Titulo id="acciones" superficie="guinda">Acciones</Titulo>
       <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-        <article className="lg:col-span-7">
+        <article className="revelar lg:col-span-7">
           <p className="text-sm font-bold tabular-nums">
             {fecha(principal.fecha)}
             <PorVerificar visible={revision && !principal.verificado} />
@@ -103,7 +103,7 @@ export function Acciones({ c, revision }: P) {
         {otras.length > 0 && (
           <ul className="border-b border-(--sup-texto) lg:col-span-5">
             {otras.map((a, i) => (
-              <li key={i} className="border-t border-(--sup-texto) py-6">
+              <li key={i} className="revelar border-t border-(--sup-texto) py-6">
                 <p className="text-sm font-bold tabular-nums">
                   {fecha(a.fecha)}
                   <PorVerificar visible={revision && !a.verificado} />

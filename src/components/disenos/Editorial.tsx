@@ -24,7 +24,7 @@ export function Biografia({ c }: P) {
           </Titulo>
         </div>
         <div className="lg:col-span-8">
-          <p className="max-w-[40ch] text-[22px] leading-[1.5] md:text-2xl lg:text-[28px] lg:leading-[1.45]">{c.biografia.texto}</p>
+          <p className="revelar max-w-[40ch] text-[22px] leading-[1.5] md:text-2xl lg:text-[28px] lg:leading-[1.45]">{c.biografia.texto}</p>
           {c.biografia.formacion && (
             <div className="mt-12 border-t border-(--sup-texto) pt-8 lg:mt-16">
               <h3 className="sr-only">Formación</h3>
@@ -43,7 +43,7 @@ export function Trayectoria({ c, revision }: P) {
       <Titulo id="trayectoria" superficie="blanco">Trayectoria</Titulo>
       <ol className="mt-12 border-b border-(--sup-texto) lg:mt-16">
         {c.trayectoria.items.map((t, i) => (
-          <li key={i} className="grid gap-2 border-t border-(--sup-texto) py-7 lg:grid-cols-12 lg:gap-8 lg:py-9">
+          <li key={i} className="revelar grid gap-2 border-t border-(--sup-texto) py-7 lg:grid-cols-12 lg:gap-8 lg:py-9">
             <p className="text-[28px] leading-none font-black text-guinda tabular-nums lg:col-span-3 lg:text-[36px]">
               {periodo(t)}
               <PorVerificar visible={revision && !t.verificado} />
@@ -66,7 +66,7 @@ export function Acciones({ c, revision }: P) {
       <Titulo id="acciones" superficie="guinda">Acciones</Titulo>
       <ul className="mt-12 border-b border-(--sup-texto) lg:mt-16">
         {c.acciones.items.map((a, i) => (
-          <li key={i} className="grid gap-3 border-t border-(--sup-texto) py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
+          <li key={i} className="revelar grid gap-3 border-t border-(--sup-texto) py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
             <p className="text-sm font-bold tabular-nums lg:col-span-3">
               {a.fecha === PENDIENTE ? a.fecha : <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>}
               <PorVerificar visible={revision && !a.verificado} />

@@ -15,17 +15,19 @@ export function Portada({ perfil }: { perfil: Contenido["perfil"] }) {
         <div className="@container">
           <h1>
             <span className="block text-[max(3.25rem,min(8rem,20cqi))] leading-[0.9] font-black tracking-[-0.02em] text-guinda uppercase lg:text-[max(3.25rem,min(8rem,24cqi))]">
-              {lineas.map((l) => (
-                <span key={l} className="block">{l}</span>
+              {lineas.map((l, i) => (
+                <span key={l} className={`entrada block ${i > 0 ? "entrada-2" : ""}`}>
+                  {l}
+                </span>
               ))}
             </span>
-            <span className="mt-4 block text-[22px] leading-tight font-bold md:mt-6 md:text-[28px] lg:text-[36px]">
+            <span className="entrada entrada-3 mt-4 block text-[22px] leading-tight font-bold md:mt-6 md:text-[28px] lg:text-[36px]">
               {perfil.apellidos}
             </span>
           </h1>
-          <p className="mt-2 text-sm md:text-base lg:mt-3 lg:text-lg">{perfil.cargo}</p>
+          <p className="entrada entrada-4 mt-2 text-sm md:text-base lg:mt-3 lg:text-lg">{perfil.cargo}</p>
         </div>
-        <figure className="w-full md:max-w-[480px] lg:max-w-[440px] lg:justify-self-end">
+        <figure className="entrada-foto w-full md:max-w-[480px] lg:max-w-[440px] lg:justify-self-end">
           <Foto
             foto={perfil.foto}
             perfil="portada"

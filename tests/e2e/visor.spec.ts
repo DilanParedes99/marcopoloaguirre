@@ -78,3 +78,48 @@ test("con «reducir movimiento» no hay zoom ni escala, solo fundidos", async ({
   expect(r.visor).toBe("0.15s");
   await ctx.close();
 });
+
+test.describe("entrada al cargar", () => {
+  test("el texto de la portada entra escalonado y la foto nunca parte de transparente (LCP)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const r = await page.evaluate(() => {
+      const nombres = [...document.querySelectorAll("#inicio .entrada")].map((e) => getComputedStyle(e).animationName);
+      const retrasos = [...document.querySelectorAll("#inicio .entrada")].map((e) => getComputedStyle(e).animationDelay);
+      const foto = document.querySelector("#inicio .entrada-foto img")!;
+      return { nombres, retrasos, fotoAnim: getComputedStyle(foto).animationName, fotoOpacidad: getComputedStyle(foto).opacity };
+    });
+    expect(r.nombres.every((n) => n === "entrada")).toBe(true);
+    expect(new Set(r.retrasos).size).toBeGreaterThan(2); // escalonado, no todo a la vez
+    expect(r.fotoAnim).toBe("asentar");
+    expect(r.fotoOpacidad).toBe("1");
+  });
+
+  test("con «reducir movimiento» la entrada es solo un fundido, sin desplazamiento", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const r = await page.evaluate(() => ({
+      texto: getComputedStyle(document.querySelector("#inicio .entrada")!).animationName,
+      foto: getComputedStyle(document.querySelector("#inicio .entrada-foto img")!).animationName,
+    }));
+    expect(r.texto).toBe("revelar-suave");
+    expect(r.foto).toBe("none");
+    await ctx.close();
+  });
+
+  test("al imprimir no queda nada a medio animar", async ({ page }) => {
+    await page.goto("/");
+    await page.emulateMedia({ media: "print" });
+    const anims = await page.locator(".entrada, .entrada-foto img, .revelar").evaluateAll((els) =>
+      els.map((e) => getComputedStyle(e).animationName),
+    );
+    expect(anims.length).toBeGreaterThan(5);
+    expect(anims.every((a) => a === "none")).toBe(true);
+  });
+
+  test("la 404 también entra escalonada", async ({ page }) => {
+    await page.goto("/no-existe/");
+    await expect(page.locator("main .entrada")).toHaveCount(3);
+  });
+});

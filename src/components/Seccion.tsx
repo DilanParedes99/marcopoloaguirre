@@ -31,7 +31,7 @@ export function Seccion({ id, titulo, superficie, encabezado = "normal", divisor
       <section id={id} aria-labelledby={tituloId}>
         <div className="sup-guinda">
           <Contenedor className="py-8 md:py-10">
-            <h2 id={tituloId} className={claseTitulo}>
+            <h2 id={tituloId} className={`revelar ${claseTitulo}`}>
               {titulo}
             </h2>
           </Contenedor>
@@ -44,7 +44,7 @@ export function Seccion({ id, titulo, superficie, encabezado = "normal", divisor
   }
 
   const h2 = (
-    <h2 id={tituloId} className={`${claseTitulo} ${COLOR_TITULO[superficie]}`}>
+    <h2 id={tituloId} className={`revelar ${claseTitulo} ${COLOR_TITULO[superficie]}`}>
       {titulo}
     </h2>
   );
@@ -56,7 +56,7 @@ export function Seccion({ id, titulo, superficie, encabezado = "normal", divisor
           {lateral ? (
             <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
               {h2}
-              <div className="lg:col-span-2">{children}</div>
+              <div className="revelar lg:col-span-2">{children}</div>
             </div>
           ) : (
             <>
