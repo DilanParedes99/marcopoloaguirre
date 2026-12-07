@@ -114,13 +114,17 @@ blanco para distinguir cada sección:
 | Biografía | guinda | La primera oración en grande; el resto y la formación debajo |
 | Trayectoria | blanco | Línea de tiempo, de la más antigua a la actual (punto relleno) |
 | Acciones | guinda | La más reciente en grande; las demás en una lista al lado |
-| Galería | blanco | Tira de fotos que se desliza, cada una con su pie |
+| Galería | blanco | Flujo continuo de fotos a todo el ancho, cada una con su pie |
 
 ### Galería y animaciones
 
-- **Composición:** todas las fotos en una tira deslizable (en el orden de
-  `galeria.json`), con su `fecha` y `pie`. La siguiente foto asoma para
-  invitar a deslizar.
+- **Composición:** las fotos (en el orden de `galeria.json`, con su `fecha` y
+  `pie`) fluyen de forma continua y lenta en una tira a todo el ancho de la
+  pantalla, sin botones. `public/carrusel.js` las mueve en bucle; se frena con
+  suavidad con el ratón encima, con foco de teclado, con el visor abierto o
+  fuera de pantalla, y quien la desliza con el dedo toma el control (vuelve a
+  fluir 3 s después). Con «reducir movimiento» o sin JavaScript queda una tira
+  quieta que se desliza a mano.
 - **Visor:** al tocar una foto se abre un visor a pantalla completa con el
   *popover* nativo del navegador, que funciona sin JavaScript. `public/visor.js`
   añade Anterior/Siguiente, las flechas ← →, el foco en «Cerrar» y el bloqueo

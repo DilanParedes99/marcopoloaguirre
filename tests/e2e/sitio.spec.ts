@@ -7,10 +7,18 @@ for (const ancho of ANCHOS) {
     await cargar(page);
     const r = await page.evaluate(() => {
       const doc = document.documentElement;
+      // Lo que está dentro de un contenedor que recorta (p. ej. la tira de la galería,
+      // con scroll horizontal) puede quedar fuera de la pantalla a propósito.
+      const recortado = (e: Element) => {
+        for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+          if (getComputedStyle(p).overflowX !== "visible") return true;
+        }
+        return false;
+      };
       const fuera = [...document.querySelectorAll("body *:not(.visor *)")]
         .filter((e) => {
           const b = e.getBoundingClientRect();
-          return b.width > 0 && b.right > doc.clientWidth + 0.5;
+          return b.width > 0 && b.right > doc.clientWidth + 0.5 && !recortado(e);
         })
         .map((e) => e.tagName.toLowerCase());
       return { scroll: doc.scrollWidth, cliente: doc.clientWidth, fuera };

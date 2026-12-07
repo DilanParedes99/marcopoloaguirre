@@ -15,9 +15,9 @@ import { Contenedor } from "./Contenedor.tsx";
 
 export type Superficie = "guinda" | "blanco" | "azul";
 
-export function Bloque({ id, superficie, children }: { id: string; superficie: Superficie; children: ReactNode }) {
+export function Bloque({ id, superficie, children, className = "" }: { id: string; superficie: Superficie; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`t-${id}`} className={`sup-${superficie}`}>
+    <section id={id} aria-labelledby={`t-${id}`} className={`sup-${superficie} ${className}`}>
       <Contenedor className="py-16 md:py-20 lg:py-28">{children}</Contenedor>
     </section>
   );

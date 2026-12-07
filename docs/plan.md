@@ -185,3 +185,13 @@ otro caso es estricto.
   scroll; solo CSS, con «reducir movimiento» e impresión cubiertos.
 - **Verificación:** Lighthouse móvil 100/100/100/100 (LCP 1.8 s), 34 pruebas de
   navegador, detector de Impeccable sin hallazgos.
+
+## Galería en flujo continuo (7-dic-2026)
+
+- Sin flechas ni botón de pausa, a petición del responsable: las fotos fluyen
+  de forma continua a todo el ancho y se frenan con el ratón, el foco, el visor
+  o al tocarlas; «reducir movimiento» las detiene.
+- **Riesgo aceptado:** WCAG 2.2.2 pide un mecanismo para pausar el movimiento
+  automático. Sin control visible, quien usa pantalla táctil solo puede
+  detenerlo tocando la galería. Alternativa disponible si se quiere cumplir del
+  todo: un enlace de texto discreto «Detener movimiento».

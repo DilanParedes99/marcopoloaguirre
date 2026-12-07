@@ -192,16 +192,44 @@
   }
 }
 
-/* Carrusel: el icono sigue el estado del botón (data-pausado). */
-[data-carrusel-pausa] [data-carrusel-icono="reproducir"],
-[data-carrusel-pausa] [data-carrusel-texto="reproducir"],
-[data-carrusel-pausa][data-pausado="true"] [data-carrusel-icono="pausa"],
-[data-carrusel-pausa][data-pausado="true"] [data-carrusel-texto="pausa"] {
-  display: none;
+/*
+ * Sangría a todo el ancho dentro de una sección con container-type (@container):
+ * 100cqw es el ancho de la sección sin la barra de scroll. La distancia del borde
+ * al contenido es el margen lateral del Contenedor o el sobrante de 1120 px, lo
+ * que sea mayor. Se usa igual en margen, relleno y scroll-padding (un porcentaje
+ * no serviría: en scroll-padding se mide contra la propia tira).
+ */
+.sangria-total {
+  --sangria: max(1.5rem, calc((100cqw - 1120px) / 2));
+  margin-inline: calc(var(--sangria) * -1);
+  padding-inline: var(--sangria);
+  scroll-padding-inline: var(--sangria);
 }
-[data-carrusel-pausa][data-pausado="true"] [data-carrusel-icono="reproducir"],
-[data-carrusel-pausa][data-pausado="true"] [data-carrusel-texto="reproducir"] {
-  display: inline;
+@media (min-width: 48rem) {
+  .sangria-total {
+    --sangria: max(2rem, calc((100cqw - 1120px) / 2));
+  }
+}
+@media (min-width: 64rem) {
+  .sangria-total {
+    --sangria: max(2.5rem, calc((100cqw - 1120px) / 2));
+  }
+}
+
+/*
+ * Carrusel continuo: mientras public/carrusel.js mueve la tira (data-deriva), el
+ * snap se apaga (pelearía con el flujo continuo) y la barra de scroll se oculta.
+ * Sin JavaScript o con «reducir movimiento» queda la tira con snap y su barra.
+ */
+[data-carrusel] {
+  scrollbar-color: currentColor transparent;
+}
+[data-carrusel][data-deriva] {
+  scroll-snap-type: none;
+  scrollbar-width: none;
+}
+[data-carrusel][data-deriva]::-webkit-scrollbar {
+  display: none;
 }
 
 /* ------------------------------------------------------------------ */

@@ -1,76 +1,59 @@
-// Carrusel automático de la galería: mejora progresiva sobre la tira deslizable.
-// Sin este archivo, la tira se desliza a mano y los controles quedan ocultos.
+// Galería en flujo continuo: mejora progresiva sobre la tira deslizable.
+// Sin este archivo (o con «reducir movimiento») queda la tira con snap, a mano.
 //
-// - Avanza una foto cada 5 s con desplazamiento suave; al final vuelve al inicio.
-// - Se detiene mientras el ratón está encima, hay foco dentro de la galería, el
-//   visor está abierto, la galería no está en pantalla o la pestaña está oculta.
-// - Si la persona desliza la tira (dedo o rueda horizontal) o pulsa Pausar, la
-//   reproducción automática se detiene hasta que pulse Reproducir (WCAG 2.2.2).
-// - Con «reducir movimiento» empieza en pausa y los saltos no se animan.
+// - Las fotos fluyen de forma continua y lenta, en bucle (las copias del HTML
+//   cierran el círculo sin saltos visibles).
+// - Se frena con suavidad (no de golpe) con el ratón encima, con foco dentro, con
+//   el visor abierto, fuera de pantalla o con la pestaña oculta, y retoma igual.
+// - Quien desliza la tira toma el control; el flujo vuelve 3 s después.
+// - Solo cambia atributos y scrollLeft, nunca textos ni nodos: así no interfiere
+//   con la hidratación de React.
 (() => {
   "use strict";
   const lista = document.querySelector("[data-carrusel]");
-  const controles = document.querySelector("[data-carrusel-controles]");
   const seccion = lista?.closest("section");
-  if (!lista || !controles || !seccion || lista.children.length < 2) return;
+  const copias = lista ? [...lista.querySelectorAll("[data-carrusel-copia]")] : [];
+  if (!lista || !seccion || copias.length === 0) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const INTERVALO = 5000;
-  const reducir = matchMedia("(prefers-reduced-motion: reduce)");
-  const botonPausa = controles.querySelector("[data-carrusel-pausa]");
+  const VELOCIDAD = matchMedia("(min-width: 1024px)").matches ? 32 : 24; // px por segundo
+  const SUAVIDAD = 0.35; // s para acelerar o frenar
+  const ESPERA_TRAS_TOCAR = 3000; // ms
 
-  let pausadoPorUsuario = reducir.matches;
   let encima = false;
   let conFoco = false;
   let enPantalla = false;
-  let temporizador;
+  let tocandoHasta = 0;
+  let velocidad = 0;
+  let posicion = 0;
+  let anterior;
 
-  const comportamiento = () => (reducir.matches ? "auto" : "smooth");
-  const paso = () => {
-    const ancho = lista.children[0].getBoundingClientRect().width;
-    return ancho + (parseFloat(getComputedStyle(lista).columnGap) || 0);
-  };
-  const alFinal = () => lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4;
-  const alInicio = () => lista.scrollLeft <= 4;
+  copias.forEach((c) => (c.hidden = false));
+  lista.dataset.deriva = "";
+  posicion = lista.scrollLeft; // arranca desde donde esté la tira
 
-  function mover(direccion) {
-    if (direccion > 0 && alFinal()) lista.scrollTo({ left: 0, behavior: comportamiento() });
-    else if (direccion < 0 && alInicio()) lista.scrollTo({ left: lista.scrollWidth, behavior: comportamiento() });
-    else lista.scrollBy({ left: direccion * paso(), behavior: comportamiento() });
-  }
-
+  // Ancho de un juego completo de fotos: de la primera original a su copia.
+  const vuelta = () => copias[0].offsetLeft - lista.children[0].offsetLeft;
   const visorAbierto = () => document.documentElement.classList.contains("visor-abierto");
-  const debeAvanzar = () => !pausadoPorUsuario && !encima && !conFoco && enPantalla && !document.hidden && !visorAbierto();
+  const fluye = () => !encima && !conFoco && enPantalla && !visorAbierto() && performance.now() > tocandoHasta;
 
-  // Un solo temporizador que se reprograma: así cada intervalo dura 5 s completos.
-  function programar() {
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => {
-      if (debeAvanzar()) mover(1);
-      programar();
-    }, INTERVALO);
+  function cuadro(ahora) {
+    const dt = anterior === undefined ? 0 : Math.min((ahora - anterior) / 1000, 0.1);
+    anterior = ahora;
+    // Acercamiento exponencial a la velocidad objetivo: arranca y frena sin golpes.
+    const objetivo = fluye() ? VELOCIDAD : 0;
+    velocidad += (objetivo - velocidad) * (1 - Math.exp(-dt / SUAVIDAD));
+
+    if (performance.now() <= tocandoHasta) {
+      posicion = lista.scrollLeft; // la persona movió la tira: se respeta dónde la dejó
+    } else if (velocidad > 0.5) {
+      posicion += velocidad * dt;
+      const v = vuelta();
+      if (v > 0 && posicion >= v) posicion -= v; // vuelve al inicio sin salto visible
+      lista.scrollLeft = posicion;
+    }
+    requestAnimationFrame(cuadro);
   }
-
-  function pintar() {
-    // Solo atributos: el texto visible lo alterna el CSS (ver globals.css).
-    botonPausa.dataset.pausado = String(pausadoPorUsuario);
-    botonPausa.setAttribute("aria-label", pausadoPorUsuario ? "Reproducir carrusel" : "Pausar carrusel");
-    // Mientras rota solo no se anuncia cada cambio; en pausa sí (patrón de carrusel de WAI-ARIA).
-    lista.setAttribute("aria-live", pausadoPorUsuario ? "polite" : "off");
-  }
-
-  function pausar(valor) {
-    pausadoPorUsuario = valor;
-    pintar();
-    programar();
-  }
-
-  botonPausa.addEventListener("click", () => pausar(!pausadoPorUsuario));
-  controles.querySelectorAll("[data-carrusel-ir]").forEach((boton) =>
-    boton.addEventListener("click", () => {
-      mover(boton.dataset.carruselIr === "siguiente" ? 1 : -1);
-      programar();
-    }),
-  );
 
   // El ratón encima (no el dedo: en pantallas táctiles no hay «encima»).
   seccion.addEventListener("pointerenter", (e) => {
@@ -83,18 +66,31 @@
     conFoco = true;
   });
   seccion.addEventListener("focusout", () => {
-    // focusout ocurre antes de que el foco llegue al siguiente elemento.
     setTimeout(() => {
       conFoco = seccion.contains(document.activeElement);
     });
   });
 
-  // Si la persona desliza la tira, toma el control.
-  lista.addEventListener("touchstart", () => pausar(true), { passive: true });
+  // Deslizar con el dedo o la rueda horizontal: la persona toma el control.
+  const tomarControl = () => {
+    tocandoHasta = performance.now() + ESPERA_TRAS_TOCAR;
+    velocidad = 0;
+  };
+  lista.addEventListener("touchstart", tomarControl, { passive: true });
+  lista.addEventListener("touchmove", tomarControl, { passive: true });
   lista.addEventListener(
     "wheel",
     (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pausar(true);
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) tomarControl();
+    },
+    { passive: true },
+  );
+  // Si se desliza más allá de una vuelta completa, se recoloca en el juego original.
+  lista.addEventListener(
+    "scroll",
+    () => {
+      const v = vuelta();
+      if (performance.now() <= tocandoHasta && v > 0 && lista.scrollLeft >= v) lista.scrollLeft -= v;
     },
     { passive: true },
   );
@@ -102,11 +98,6 @@
   new IntersectionObserver(([entrada]) => {
     enPantalla = entrada.isIntersecting;
   }).observe(lista);
-  reducir.addEventListener("change", () => {
-    if (reducir.matches) pausar(true);
-  });
 
-  controles.hidden = false;
-  pintar();
-  programar();
+  requestAnimationFrame(cuadro);
 })();
