@@ -105,6 +105,22 @@ function Visor({ foto, id, anterior, siguiente, posicion, total }: PropsVisor) {
   );
 }
 
+const BOTON_CARRUSEL =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-azul text-sm font-semibold transition-colors duration-150 hover:bg-azul hover:text-white";
+
+/** Pausa/Reproducir: carrusel.js alterna las dos formas según el estado. */
+function IconoPausa() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="currentColor">
+      <g data-carrusel-icono="pausa">
+        <rect x="3" y="2" width="3.5" height="12" rx="1" />
+        <rect x="9.5" y="2" width="3.5" height="12" rx="1" />
+      </g>
+      <path data-carrusel-icono="reproducir" d="M4 2.5v11l9-5.5z" />
+    </svg>
+  );
+}
+
 /**
  * Galería: todas las fotos del mismo tamaño en una tira que se desliza (scroll
  * nativo con snap; la siguiente foto asoma para invitar a deslizar). Cada foto
@@ -119,13 +135,41 @@ export function Galeria({ galeria }: { galeria: Contenido["galeria"] }) {
       <Titulo id="galeria" superficie="blanco">
         Galería
       </Titulo>
-      {galeria.descripcion && <p className="mt-6 max-w-[60ch] text-base leading-relaxed md:text-lg lg:mt-8">{galeria.descripcion}</p>}
+      <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between lg:mt-8">
+        {galeria.descripcion ? <p className="max-w-[60ch] text-base leading-relaxed md:text-lg">{galeria.descripcion}</p> : <span />}
+        {/*
+          Controles del carrusel: ocultos sin JavaScript (no harían nada); public/carrusel.js
+          los muestra. Pausar es obligatorio para movimiento automático (WCAG 2.2.2).
+        */}
+        <div className="flex shrink-0 gap-2" data-carrusel-controles hidden>
+          <button type="button" className={BOTON_CARRUSEL} data-carrusel-ir="anterior" aria-label="Foto anterior">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" className={BOTON_CARRUSEL} data-carrusel-ir="siguiente" aria-label="Foto siguiente">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" className={`${BOTON_CARRUSEL} gap-2 px-4`} data-carrusel-pausa data-pausado="false">
+            <IconoPausa />
+            {/* Las dos etiquetas van en el HTML; el CSS muestra una según data-pausado. El script
+                no cambia textos: si lo hiciera antes de que React hidrate, React rehace el nodo. */}
+            <span data-carrusel-texto="pausa">Pausar</span>
+            <span data-carrusel-texto="reproducir">Reproducir</span>
+          </button>
+        </div>
+      </div>
       <ul
-        aria-label="Fotos de la galería; desliza para ver más"
-        className="revelar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:currentColor_transparent] lg:mt-10 lg:gap-6"
+        aria-label="Fotos de la galería"
+        aria-roledescription="carrusel"
+        data-carrusel
+        className="revelar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-color:currentColor_transparent] lg:gap-6"
       >
         {galeria.fotos.map((f, i) => (
-          <li key={i} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]">
+          <li
+            key={i}
+            aria-roledescription="foto"
+            aria-label={`${i + 1} de ${galeria.fotos.length}`}
+            className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]"
+          >
             <figure>
               <Miniatura foto={f} perfil="galeria" indice={i} sizes="(min-width: 1280px) 357px, (min-width: 1024px) 31vw, (min-width: 640px) 45vw, 78vw" />
               <figcaption className="mt-3">

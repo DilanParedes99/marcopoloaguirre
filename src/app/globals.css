@@ -192,6 +192,18 @@
   }
 }
 
+/* Carrusel: el icono sigue el estado del botón (data-pausado). */
+[data-carrusel-pausa] [data-carrusel-icono="reproducir"],
+[data-carrusel-pausa] [data-carrusel-texto="reproducir"],
+[data-carrusel-pausa][data-pausado="true"] [data-carrusel-icono="pausa"],
+[data-carrusel-pausa][data-pausado="true"] [data-carrusel-texto="pausa"] {
+  display: none;
+}
+[data-carrusel-pausa][data-pausado="true"] [data-carrusel-icono="reproducir"],
+[data-carrusel-pausa][data-pausado="true"] [data-carrusel-texto="reproducir"] {
+  display: inline;
+}
+
 /* ------------------------------------------------------------------ */
 /* Galería: visor a pantalla completa (popover nativo)                 */
 /* ------------------------------------------------------------------ */

@@ -42,8 +42,9 @@ export default function Page() {
       </main>
       <Pie perfil={c.perfil} legal={c.legal} />
       <DatosEstructurados c={c} url={urlBase().toString()} />
-      {/* Mejora progresiva del visor de la galería (ver public/visor.js). */}
+      {/* Mejoras progresivas de la galería: visor y carrusel automático. */}
       <script src="/visor.js" defer />
+      <script src="/carrusel.js" defer />
     </>
   );
 }
